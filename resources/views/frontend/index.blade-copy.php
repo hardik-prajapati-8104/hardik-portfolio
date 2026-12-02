@@ -3,7 +3,6 @@
 
 @section('content')
 
-  <main>
     <!-- ========== HERO WITH INTERACTIVE DOT FIELD ========== -->
     <section class="h-hero" id="home">
       <canvas id="field" aria-hidden="true"></canvas>
@@ -200,6 +199,5 @@
         </a>
       </div>
     </section>
-  </main>
-
+    
 @endsection

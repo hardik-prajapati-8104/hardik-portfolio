@@ -3,7 +3,6 @@
 
  @section('content')
  
-  <main>
     <!-- ========== CONTACT HERO ========== -->
     <section class="c-hero">
       <span class="blob blob--1" aria-hidden="true"></span>
@@ -210,14 +209,5 @@
         </div>
       </div>
     </section>
-
-    <!-- ========== CTA ========== -->
-    <section class="container-fluid page-pad">
-      <div class="cta" data-aos="zoom-in">
-        <h2>Prefer to talk? <em>Let’s chat.</em></h2>
-        <a href="https://wa.me/910000000000" class="btn btn-pill btn-light"><i class="bi bi-whatsapp"></i> Message on WhatsApp</a>
-      </div>
-    </section>
-  </main>
 
 @endsection

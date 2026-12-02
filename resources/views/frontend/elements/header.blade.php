@@ -19,12 +19,19 @@
   <link href="{{ url('public/assets/css/process.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/work.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/experience.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/services.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
 </head>
 <body>
 
     @include('frontend.elements.header-menu')
 
-    @yield('content')
+    <main>
+
+        @yield('content')
+
+    </main>
 
     @include('frontend.elements.footer')
 

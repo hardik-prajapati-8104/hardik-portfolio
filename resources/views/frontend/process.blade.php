@@ -3,7 +3,6 @@
 
 @section('content')
 
-  <main>
     <!-- ========== HERO + ANIMATED ROADMAP ========== -->
     <section class="p-hero container-fluid page-pad text-center">
       <p class="eyebrow" data-aos="fade-up">Process</p>
@@ -180,14 +179,5 @@
         </div>
       </div>
     </section>
-
-    <!-- ========== CTA ========== -->
-    <section class="section container-fluid page-pad pb-0">
-      <div class="cta" data-aos="zoom-in">
-        <h2>Ready for <em>step one?</em></h2>
-        <a href="contact.html#message" class="btn btn-pill btn-light"><i class="bi bi-send"></i> Start your project</a>
-      </div>
-    </section>
-  </main>
 
 @endsection

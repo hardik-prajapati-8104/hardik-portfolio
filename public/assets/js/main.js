@@ -11,68 +11,47 @@
     document.querySelectorAll('[data-aos]').forEach(el => el.removeAttribute('data-aos'));
   }
 
-  /* ---------- Split menu text into letters ---------- */
-  document.querySelectorAll('.menu__link').forEach(link => {
-    const label = link.textContent.trim();
-    const wrap = document.createElement('span');
-    wrap.className = 'menu__text';
-    wrap.setAttribute('aria-hidden', 'true');
+  /* ---------- Floating nav: open / close ---------- */
+  const nav = document.getElementById('siteNav');
+  const toggle = nav.querySelector('.site-nav__toggle');
+  const panel = document.getElementById('menuPanel');
+  const links = [...nav.querySelectorAll('.site-nav__link')];
+  const behind = document.querySelectorAll('body > main, body > section, body > footer');
 
-    [...label].forEach((letter, i) => {
-      const span = document.createElement('span');
-      span.className = 'menu__char';
-      span.style.setProperty('--char', i);
-      span.textContent = letter;
-      wrap.appendChild(span);
-    });
+  // Stagger order for the open animation (links first, then the intro block)
+  links.forEach((link, i) => link.parentElement.style.setProperty('--i', i));
+  nav.querySelectorAll('.site-nav__intro > *').forEach((el, i) => el.style.setProperty('--i', links.length + i));
 
-    link.setAttribute('aria-label', label);
-    link.replaceChildren(wrap);
-  });
+  // Mark the link that matches the current page
+  const clean = path => path.replace(/\/+$/, '').toLowerCase();
+  const current = clean(location.pathname);
+  const match = links.find(a => clean(a.pathname) === current);
+  if (match) { match.classList.add('is-active'); match.setAttribute('aria-current', 'page'); }
 
-  // Stagger order for the open animation
-  document.querySelectorAll('.menu__mark, .menu__list li, .menu__social')
-    .forEach((el, i) => el.style.setProperty('--i', i));
-
-  /* ---------- Open / close menu ---------- */
-  const toggle = document.querySelector('.menu__toggle');
-  const links = document.querySelectorAll('.menu__link');
-  const behind = document.querySelectorAll('body > header, body > main, body > section, body > footer');
+  const isOpen = () => document.body.classList.contains('menu-open');
 
   function setMenu(open) {
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', open);
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.inert = !open;                       // keep closed links out of the tab order
     behind.forEach(el => { el.inert = open; });
   }
 
-  const isOpen = () => document.body.classList.contains('menu-open');
-
   toggle.addEventListener('click', () => setMenu(!isOpen()));
   document.querySelector('[data-menu-close]').addEventListener('click', () => setMenu(false));
+  links.forEach(link => link.addEventListener('click', () => setMenu(false)));
+  nav.querySelector('.site-nav__cta').addEventListener('click', () => setMenu(false));
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && isOpen()) { setMenu(false); toggle.focus(); }
   });
 
-  links.forEach(link => link.addEventListener('click', () => {
-    links.forEach(l => l.classList.remove('is-active'));
-    link.classList.add('is-active');
-    setMenu(false);
-  }));
-
-  /* ---------- Header scroll animation ---------- */
-  const header = document.querySelector('.site-header');
-  let lastY = window.scrollY;
-
+  /* ---------- Nav shadow once the page is scrolled ---------- */
   function onScroll() {
     const y = Math.max(0, window.scrollY);
-    header.classList.toggle('is-scrolled', y > 30);
-    const hidden = y > 200 && y > lastY;
-    header.classList.toggle('is-hidden', hidden);
+    nav.classList.toggle('is-scrolled', y > 30);
     document.body.classList.toggle('scrolled', y > 30);
-    document.body.classList.toggle('header-hidden', hidden);
-    lastY = y;
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
