@@ -142,16 +142,19 @@
     <div class="container-fluid page-pad">
       <div class="ab__head">
         <p class="eyebrow" data-aos="fade-up">About Us</p>
-        <h2 class="ab__title" id="ab-title" data-aos="fade-up" data-aos-delay="80">One developer, <em>the whole build</em>
+        <h2 class="ab__title" id="ab-title" data-aos="fade-up" data-aos-delay="80">One Developer, <em>The Whole Build</em>
         </h2>
       </div>
 
       <div class="ab__grid">
         <!-- left: quote -->
         <div class="ab__quote" data-aos="fade-up">
-          <blockquote class="ab__big">
-            <p>&ldquo;Websites should solve problems, <em>not create new ones</em>.&rdquo;</p>
-          </blockquote>
+          <!-- typing headline: edit the phrases in data-phrases (JSON list). JS: public/assets/js/typing.js -->
+          <h3 class="ab__big ab__type" id="abType" data-phrases='["Strategic Technology","Innovative Software","Intelligent Digital Solutions","Creative Brand Experiences"]'>
+            <span class="ab__type-lead">Transforming Ideas Into Digital Excellence Through</span>
+            <span class="ab__type-line" aria-hidden="true"><span class="ab__type-text"></span><span class="ab__type-caret"></span></span>
+            <span class="visually-hidden">Strategic Technology, Innovative Software, Intelligent Digital Solutions, Creative Brand Experiences</span>
+          </h3>
           <p class="ab__sub">With a background spanning design, development and SEO, I bring a complete perspective to
             every project, from the first sketch to a site that is live, fast and easy to manage.</p>
         </div>
@@ -165,7 +168,7 @@
               </svg>
               <b>HP</b>
             </span>
-            <img src="{{ url('public/assets/img/hardik-prajapati.jpg') }}" alt="Hardik Prajapati, freelance web developer"
+            <img src="{{ url('public/assets/img/hardik-prajapati-official.png') }}" alt="Hardik Prajapati, freelance web developer"
               width="800" height="1000" loading="lazy" onerror="this.remove()">
           </span>
           <figcaption class="ab__status"><i aria-hidden="true"></i> Available for new projects</figcaption>
@@ -218,15 +221,15 @@
       <div class="tech__body" data-aos="fade-up" data-aos-delay="120">
         <div class="tech__tabs" role="tablist" aria-label="Technology categories" aria-orientation="vertical">
           <button type="button" class="tech__tab is-active" role="tab" id="tech-tab-frontend"
-            aria-controls="tech-panel-frontend" aria-selected="true"><b>01</b><span>Frontend</span></button>
+            aria-controls="tech-panel-frontend" aria-selected="true"><i class="bi bi-arrow-right tech__arrow" aria-hidden="true"></i><span>Frontend</span></button>
           <button type="button" class="tech__tab" role="tab" id="tech-tab-backend" aria-controls="tech-panel-backend"
-            aria-selected="false" tabindex="-1"><b>02</b><span>Back-End</span></button>
+            aria-selected="false" tabindex="-1"><i class="bi bi-arrow-right tech__arrow" aria-hidden="true"></i><span>Back-End</span></button>
           <button type="button" class="tech__tab" role="tab" id="tech-tab-cms" aria-controls="tech-panel-cms"
-            aria-selected="false" tabindex="-1"><b>03</b><span>CMS &amp; E-commerce</span></button>
+            aria-selected="false" tabindex="-1"><i class="bi bi-arrow-right tech__arrow" aria-hidden="true"></i><span>CMS &amp; E-commerce</span></button>
           <button type="button" class="tech__tab" role="tab" id="tech-tab-devops" aria-controls="tech-panel-devops"
-            aria-selected="false" tabindex="-1"><b>04</b><span>Tools &amp; DevOps</span></button>
+            aria-selected="false" tabindex="-1"><i class="bi bi-arrow-right tech__arrow" aria-hidden="true"></i><span>Tools &amp; DevOps</span></button>
           <button type="button" class="tech__tab" role="tab" id="tech-tab-seo" aria-controls="tech-panel-seo"
-            aria-selected="false" tabindex="-1"><b>05</b><span>SEO &amp; Marketing</span></button>
+            aria-selected="false" tabindex="-1"><i class="bi bi-arrow-right tech__arrow" aria-hidden="true"></i><span>SEO &amp; Marketing</span></button>
         </div>
         <div class="tech__card">
           <div class="tech__panel is-active" role="tabpanel" id="tech-panel-frontend" aria-labelledby="tech-tab-frontend">
@@ -364,150 +367,80 @@
 
       <ol class="jr__list">
         <li class="jr__track" aria-hidden="true"><span class="jr__fill"></span></li>
+
         <li class="jr__item">
           <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--violet" aria-hidden="true">
-            <span class="jr__badge">Education</span>
-            <span class="jr__icon"><i class="bi bi-book"></i></span>
-            <i class="bi bi-book jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Level</dt>
-                <dd>12th, Science</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Maths &amp; Computer Science</dd>
-              </div>
-            </dl>
-          </div>
+
+          <div class="" aria-hidden="true"></div>
+          
           <div class="jr__text">
-            <p class="jr__year">2017</p>
-            <h3>Higher Secondary, Science</h3>
-            <p>Where it started: mathematics, logic and a first look at computer science that turned curiosity about
-              websites into a clear goal.</p>
+            <p class="jr__year" style="font-family: 'Merienda', cursive;">2019</p>
+            <h2>SSC Examination ( 10th Board )</h2>
+            <h3>FMCT High School,  Mother Zainab Junior Science College Dholka</h3>
+            <em class="fs-2">73.16%</em>
           </div>
         </li>
+
         <li class="jr__item jr__item--rev">
-          <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--orange" aria-hidden="true">
-            <span class="jr__badge">Education</span>
-            <span class="jr__icon"><i class="bi bi-mortarboard"></i></span>
-            <i class="bi bi-mortarboard jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Duration</dt>
-                <dd>3 years</dd>
-              </div>
-              <div>
-                <dt>Focus</dt>
-                <dd>Web &amp; Databases</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="jr__text">
-            <p class="jr__year">2020</p>
-            <h3>Bachelor&rsquo;s in Computer Applications</h3>
-            <p>Three years of programming fundamentals, databases and web technologies, finished with a complete working
-              web application as the final project.</p>
-          </div>
+
+            <span class="jr__dot" aria-hidden="true"></span>
+
+            <div class="jr__text">
+                <p class="jr__year" style="font-family: 'Merienda', cursive;">2020-2021</p>
+
+                <h2>HSC Examination <br> ( 12th Board - Science Stream )</h2>
+                <h3>FMCT High School,  Mother Zainab Junior Science College, Dholka</h3>
+                <em class="fs-2">75.83%</em>
+            </div>
+
         </li>
+
         <li class="jr__item">
           <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--teal" aria-hidden="true">
-            <span class="jr__badge">Certification</span>
-            <span class="jr__icon"><i class="bi bi-award"></i></span>
-            <i class="bi bi-award jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Type</dt>
-                <dd>Professional course</dd>
-              </div>
-              <div>
-                <dt>Stack</dt>
-                <dd>PHP &middot; Laravel &middot; MySQL</dd>
-              </div>
-            </dl>
-          </div>
+          <div class="" aria-hidden="true"></div>
           <div class="jr__text">
-            <p class="jr__year">2021</p>
-            <h3>Full Stack Web Development Course</h3>
-            <p>Hands-on training in HTML, CSS, JavaScript, PHP and Laravel, building real projects from start to finish
-              instead of small exercises.</p>
+            <p class="jr__year" style="font-family: 'Merienda', cursive;">2021 - 2025</p>
+            <h2>BE - Information Technology</h2>
+            <h3>Sal Engineering and Technical Institute </h3>
+            <em class="fs-2">75.83 <i>cgpa</i></em> 
           </div>
         </li>
+
         <li class="jr__item jr__item--rev">
-          <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--ink" aria-hidden="true">
-            <span class="jr__badge">Experience</span>
-            <span class="jr__icon"><i class="bi bi-briefcase"></i></span>
-            <i class="bi bi-briefcase jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Role</dt>
-                <dd>Web Developer</dd>
-              </div>
-              <div>
-                <dt>Work</dt>
-                <dd>Client websites</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="jr__text">
-            <p class="jr__year">2022</p>
-            <h3>Junior Web Developer</h3>
-            <p>First professional role: client websites and admin panels built in a team, learning code reviews, deadlines
-              and clear communication.</p>
-          </div>
+
+            <span class="jr__dot" aria-hidden="true"></span>
+
+            <div class="jr__text">
+                <p class="jr__year" style="font-family: 'Merienda', cursive;">2025</p>
+
+                <h2>Full Stack Developer ( Internship )</h2>
+                <h3>The Special Character</h3>
+                <p class="fs-5">From Jan 2025 to April 2025</p>
+            </div>
+
         </li>
+
         <li class="jr__item">
           <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--violet" aria-hidden="true">
-            <span class="jr__badge">Experience</span>
-            <span class="jr__icon"><i class="bi bi-rocket-takeoff"></i></span>
-            <i class="bi bi-rocket-takeoff jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Services</dt>
-                <dd>Web &middot; CRM &middot; SEO</dd>
-              </div>
-              <div>
-                <dt>Clients</dt>
-                <dd>Direct, one to one</dd>
-              </div>
-            </dl>
-          </div>
+          <div class="" aria-hidden="true"></div>
           <div class="jr__text">
-            <p class="jr__year">2024</p>
-            <h3>Independent Developer</h3>
-            <p>Started working directly with business owners, taking each website from the first call to launch: design,
-              development, SEO basics and support.</p>
+            <p class="jr__year" style="font-family: 'Merienda', cursive;">2025</p>
+            <h2>Devotion Technologies ( Dubai )</h2>
+            <h3>Laravel Web Developer ( Intern )</h3>
+            <p class="fs-5">From 07 June 2025 to 07 November 2025</p>
           </div>
         </li>
+
         <li class="jr__item jr__item--rev">
           <span class="jr__dot" aria-hidden="true"></span>
-          <div class="jr__visual jr__visual--orange" aria-hidden="true">
-            <span class="jr__badge">Always learning</span>
-            <span class="jr__icon"><i class="bi bi-stars"></i></span>
-            <i class="bi bi-stars jr__mark"></i>
-            <dl class="jr__facts">
-              <div>
-                <dt>Learning</dt>
-                <dd>Performance &amp; Accessibility</dd>
-              </div>
-              <div>
-                <dt>Status</dt>
-                <dd>Open for new projects</dd>
-              </div>
-            </dl>
-          </div>
+           
           <div class="jr__text">
-            <p class="jr__year">Today</p>
-            <h3>Building what comes next</h3>
-            <p>Keeping up with new Laravel releases, performance, accessibility and marketing tools, so your website keeps
-              getting better after launch.</p>
+            <p class="jr__year" style="font-family: 'Merienda', cursive;">Today</p>
+            <h3>Devotion Technologies ( Dubai )</h3>
+            <p class="fs-5">01st December 2025 to Present</p>
           </div>
         </li>
+
       </ol>
     </div>
   </section>

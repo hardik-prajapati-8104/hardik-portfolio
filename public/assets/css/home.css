@@ -1695,12 +1695,13 @@ main {
 .qa__title {
   margin: 0;
   color: #171717;
-  font: 600 clamp(32px, 4vw, 56px)/1.1 "Inter Tight", "Inter", sans-serif;
+  font: 600 clamp(32px, 4vw, 56px)/1.1 'Merienda', cursive;
   letter-spacing: -.04em;
 }
 
 .qa__title em {
   color: var(--brand);
+  font-family: "Cinzel", serif;
 }
 
 /* two independent stacks, so opening a card never stretches the other column */
@@ -3198,11 +3199,12 @@ legend {
 .ct__title {
   margin: 0 0 24px;
   color: #171717;
-  font: 500 clamp(40px, 5.2vw, 76px)/1.05 "Inter Tight", "Inter", sans-serif;
+  font: 500 clamp(40px, 5.2vw, 76px)/1.05 'Merienda', cursive;
   letter-spacing: -.045em;
 }
 
 .ct__title em {
+  font-family: 'Cinzel', serif;
   color: var(--brand);
 }
 
@@ -3604,18 +3606,20 @@ legend {
 
 .tech__title {
   margin: 0;
-  font: 600 clamp(32px, 4vw, 56px)/1.1 "Inter Tight", "Inter", sans-serif;
+  font: 600 clamp(32px, 4vw, 56px)/1.1 'Merienda', cursive;
   letter-spacing: -.04em;
 }
 
 .tech__title em {
   color: #a79df8;
+  font-family: 'Cinzel', serif;
 }
 
 .tech__lead {
   margin: 0;
-  color: rgba(255, 255, 255, .72);
-  font-size: 17px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-family: "poppins", sans-serif;
   line-height: 1.7;
 }
 
@@ -3665,7 +3669,7 @@ legend {
   transition: color .3s;
 }
 
-.tech__tab::before {
+/* .tech__tab::before {
   content: "";
   position: absolute;
   left: -20px;
@@ -3676,7 +3680,7 @@ legend {
   background: var(--nav-accent);
   transform: translateY(-50%) scaleY(0);
   transition: transform .45s var(--ease);
-}
+} */
 
 .tech__tab:hover {
   color: #fff;
@@ -3946,12 +3950,13 @@ legend {
 .jr__title {
   margin: 0 0 18px;
   color: #171717;
-  font: 600 clamp(36px, 4.6vw, 64px)/1.08 "Inter Tight", "Inter", sans-serif;
+  font: 600 clamp(36px, 4.6vw, 64px)/1.08 'Merienda', cursive;
   letter-spacing: -.04em;
 }
 
 .jr__title em {
   color: var(--brand);
+  font-family: "Cinzel", serif;
 }
 
 .jr__lead {
@@ -4252,12 +4257,13 @@ legend {
 .bl__title {
   margin: 0 0 14px;
   color: #171717;
-  font: 600 clamp(34px, 4.2vw, 56px)/1.1 "Inter Tight", "Inter", sans-serif;
+  font: 600 clamp(34px, 4.2vw, 56px)/1.1 'Merienda', cursive;
   letter-spacing: -.04em;
 }
 
 .bl__title em {
   color: var(--brand);
+  font-family: "Cinzel", serif;
 }
 
 .bl__lead {
@@ -4797,12 +4803,13 @@ legend {
 .ab__title {
   margin: 0;
   color: #171717;
-  font: 400 clamp(34px, 4.4vw, 60px)/1.1 "Gloock", Georgia, serif;
+  font: 400 clamp(34px, 4.4vw, 50px)/1.1 'Merienda', cursive;
   letter-spacing: -.01em;
 }
 
 .ab__title em {
   color: var(--brand);
+  font-family: "Cinzel", serif;
 }
 
 .ab__grid {
@@ -4930,15 +4937,15 @@ legend {
 .ab__name {
   margin: 0;
   color: #171717;
-  font: 400 clamp(28px, 2.6vw, 36px)/1.1 "Gloock", Georgia, serif;
+  font: 400 clamp(28px, 2.6vw, 36px)/1.1 "poppins", sans-serif;
 }
 
 .ab__role {
   margin: 8px 0 22px;
   color: var(--brand);
-  font: 600 12px/1.4 "Inter Tight", "Inter", sans-serif;
+  font: 600 0.87rem "Poppins", sans-serif;
   letter-spacing: .14em;
-  text-transform: uppercase;
+  /* text-transform: uppercase; */
 }
 
 .ab__social {
@@ -4958,7 +4965,7 @@ legend {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 17px 0;
+  padding: 10px 0;
   color: #171717;
   text-decoration: none;
   background: none;
@@ -5095,11 +5102,12 @@ legend {
 .cs__title {
   margin: 0 0 14px;
   color: #171717;
-  font: 500 clamp(30px, 3.4vw, 46px)/1.15 "Inter Tight", "Inter", sans-serif;
+  font: 500 clamp(30px, 3.4vw, 46px)/1.15 'Merienda', cursive;
   letter-spacing: -.035em;
 }
 
 .cs__title em {
+  font-family: "Cinzel", serif;
   color: var(--brand);
 }
 
@@ -6218,4 +6226,99 @@ legend {
   .hvm__track {
     animation-duration: 120s;
   }
+}
+
+/* ========== About: typing headline (replaces the quote) ========== */
+.ab__type {
+  margin: 0 0 28px;
+  color: #171717;
+  font: 400 clamp(28px, 2.9vw, 38px)/1.18 "poppins",  sans-serif;
+  letter-spacing: -.01em;
+}
+
+.ab__type-lead {
+  display: block;
+}
+
+/* two lines reserved so the paragraph below never jumps while text is typed or deleted */
+.ab__type-line {
+  display: block;
+  /* min-height: 2.36em; */
+  margin-top: .12em;
+  color: #7f75f0;
+}
+
+.ab__type-text {
+  background: linear-gradient(100deg, #6153e6, #9a8ff7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #7f75f0;
+}
+
+.ab__type-caret {
+  display: inline-block;
+  width: 3px;
+  height: .86em;
+  margin-left: 5px;
+  vertical-align: -.06em;
+  border-radius: 2px;
+  background: #6153e6;
+  animation: abCaret 1s steps(1) infinite;
+}
+
+.ab__type.is-typing .ab__type-caret {
+  animation: none;
+}
+
+@keyframes abCaret {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .ab__type-line {
+    min-height: 1.18em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ab__type-caret {
+    animation: none;
+  }
+}
+
+/* ========== About: portrait hover effect ==========
+   Frame lifts + tilts slightly toward the cursor (tilt set by public/assets/js/photo-hover.js),
+   photo zooms in softly, a light sheen follows the pointer, the status pill floats up.
+   Only on devices with a real hover pointer, so touch screens are never affected. */
+.ab__frame { transform: perspective(1000px) rotateX(var(--ph-rx, 0deg)) rotateY(var(--ph-ry, 0deg)) translateY(var(--ph-lift, 0px)); transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2, .8, .2, 1), box-shadow .6s cubic-bezier(.2, .8, .2, 1); will-change: transform; }
+.ab__frame img { transition: transform .9s cubic-bezier(.2, .8, .2, 1), filter .6s ease; }
+.ab__frame::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; transition: box-shadow .5s ease; }
+.ab__frame::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s ease; }
+.ab__status { transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .5s ease; }
+
+@media (hover: hover) and (pointer: fine) {
+  .ab__photo:hover .ab__frame { --ph-lift: -10px; }
+  .ab__photo:hover .ab__frame img { transform: scale(1.07); filter: saturate(1.08) contrast(1.03); }
+  .ab__photo:hover .ab__frame::before { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); }
+  .ab__photo:hover .ab__frame::after { opacity: 1; }
+  .ab__photo:hover .ab__status { transform: translateX(-50%) translateY(-6px);; }
+  .ab__photo:hover .ab__status i { animation: abDot 1.6s ease-out infinite; }
+  /* while the pointer moves, follow it quickly; the slow easing returns on mouse leave */
+  .ab__photo.is-tracking .ab__frame { transition: transform .12s linear, box-shadow .6s ease; }
+}
+@keyframes abDot { 0% { box-shadow: 0 0 0 0 rgba(47, 182, 124, .45); } 100% { box-shadow: 0 0 0 10px rgba(47, 182, 124, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ab__frame, .ab__frame img, .ab__status { transition: none; }
+  .ab__photo:hover .ab__frame img { transform: none; }
+  .ab__photo:hover .ab__status i { animation: none; }
 }
