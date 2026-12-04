@@ -4,67 +4,6 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ---------- Hero dot field: dots move away from the pointer ---------- */
-  const canvas = document.getElementById('field');
-  const ctx = canvas.getContext('2d');
-  const mouse = { x: -999, y: -999 };
-  let width = 0, height = 0, visible = true, frame = 0;
-
-  function resize() {
-    const ratio = window.devicePixelRatio || 1;
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    if (reduceMotion) draw(0);
-  }
-
-  function draw(time) {
-    frame = 0;
-    ctx.clearRect(0, 0, width, height);
-    const gap = 36;
-    for (let y = gap / 2; y < height; y += gap) {
-      for (let x = gap / 2; x < width; x += gap) {
-        const dx = x - mouse.x, dy = y - mouse.y;
-        const dist = Math.hypot(dx, dy) || 1;
-        const push = Math.max(0, 1 - dist / 160);
-        const wave = reduceMotion ? 0 : Math.sin(time / 700 - (x + y) / 140);
-        ctx.beginPath();
-        ctx.arc(x + dx / dist * push * 28, y + dy / dist * push * 28, 2.4 + wave * 0.9 + push * 3, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(97, 83, 230, ${0.22 + wave * 0.08 + push * 0.55})`;
-        ctx.fill();
-      }
-    }
-    if (!reduceMotion && visible) frame = requestAnimationFrame(draw);
-  }
-
-  const hero = document.querySelector('.h-hero');
-  hero.addEventListener('pointermove', e => {
-    const box = canvas.getBoundingClientRect();
-    mouse.x = e.clientX - box.left;
-    mouse.y = e.clientY - box.top;
-  });
-  hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
-  window.addEventListener('resize', resize);
-  resize();
-  if (!reduceMotion) {
-    // Pause drawing while the hero is off screen
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible && !frame) frame = requestAnimationFrame(draw);
-    }).observe(hero);
-  }
-
-  /* ---------- Buttons lean toward the mouse ---------- */
-  if (!reduceMotion) document.querySelectorAll('.magnetic').forEach(button => {
-    button.addEventListener('mousemove', e => {
-      const b = button.getBoundingClientRect();
-      button.style.translate = `${(e.clientX - b.left - b.width / 2) * 0.18}px ${(e.clientY - b.top - b.height / 2) * 0.35}px`;
-    });
-    button.addEventListener('mouseleave', () => { button.style.translate = ''; });
-  });
-
   /* ---------- "How we work" cards: spotlight follows the pointer ---------- */
   document.querySelectorAll('.wwd-card').forEach(card => {
     card.addEventListener('pointermove', e => {
@@ -77,7 +16,9 @@
   /* ---------- Typing code ---------- */
   const typed = document.getElementById('typed');
   const code = '<section class="hero">\n  <h1>Your idea</h1>\n  <a class="btn">Start</a>\n</section>';
-  if (reduceMotion) {
+  if (!typed) {
+    // nothing to type on this page
+  } else if (reduceMotion) {
     typed.textContent = code;
   } else {
     let n = 0;
@@ -128,6 +69,21 @@
         whyCard.style.setProperty('--rx', '0deg');
         whyCard.style.setProperty('--ry', '0deg');
       });
+    }
+  }
+
+  /* ---------- "How we work": roadmap plays once when it scrolls into view ---------- */
+  const hwSteps = document.querySelector('.hw__steps');
+  if (hwSteps) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      hwSteps.classList.add('is-in');
+    } else {
+      const hwObserver = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        hwObserver.disconnect();
+        hwSteps.classList.add('is-in');
+      }, { threshold: 0.25 });
+      hwObserver.observe(hwSteps);
     }
   }
 
@@ -195,6 +151,7 @@
   const items = [...document.querySelectorAll('.show__item')];
   const screens = document.querySelectorAll('.show__screen');
   function showcase() {
+    if (!items.length) return;
     const middle = window.innerHeight / 2;
     const distance = el => { const b = el.getBoundingClientRect(); return Math.abs(b.top + b.height / 2 - middle); };
     const active = items.indexOf(items.reduce((a, b) => distance(a) <= distance(b) ? a : b));
@@ -232,6 +189,137 @@
       (features.length ? ` Features: ${features.join(', ')}.` : '');
     link.href = `contact.html?${new URLSearchParams({ service: type, message })}#message`;
   }
-  form.addEventListener('change', brief);
-  brief();
+  if (form) {
+    form.addEventListener('change', brief);
+    brief();
+  }
+
+    /* ---------- Technologies: category tabs ---------- */
+  const techTabs = [...document.querySelectorAll('.tech__tab')];
+  if (techTabs.length) {
+    const techPanels = techTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function showTech(index, focus) {
+      techTabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.classList.toggle('is-active', on);
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        techPanels[i].classList.toggle('is-active', on);
+        techPanels[i].setAttribute('aria-hidden', String(!on));
+        techPanels[i].querySelectorAll('a').forEach(a => { a.tabIndex = on ? 0 : -1; });
+      });
+      if (focus) techTabs[index].focus();
+      // On phones the pill row scrolls so the chosen tab stays in view
+      techTabs[index].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    techTabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => showTech(i, false));
+      tab.addEventListener('keydown', e => {
+        const last = techTabs.length - 1;
+        const next = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: last }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        showTech((next + techTabs.length) % techTabs.length, true);
+      });
+    });
+  }
+
+  /* ---------- Our Journey: the line fills and each step lights up as you scroll ---------- */
+  const jrList = document.querySelector('.jr__list');
+  if (jrList) {
+    const jrItems = [...jrList.querySelectorAll('.jr__item')];
+    const jrDots = jrItems.map(item => item.querySelector('.jr__dot'));
+    let jrTicking = false;
+
+    function jrMeasure() {
+      // Centre of the first and last dot, measured from the top of the list
+      const top = jrList.getBoundingClientRect().top;
+      const centre = dot => { const b = dot.getBoundingClientRect(); return b.top - top + b.height / 2; };
+      const first = centre(jrDots[0]);
+      const last = centre(jrDots[jrDots.length - 1]);
+      jrList.style.setProperty('--t', `${first}px`);
+      jrList.style.setProperty('--b', `${jrList.offsetHeight - last}px`);
+      return { first, last };
+    }
+
+    function jrUpdate() {
+      jrTicking = false;
+      const { first, last } = jrMeasure();
+      const trigger = window.innerHeight * 0.55;         // the "reading line" on screen
+      const reached = trigger - jrList.getBoundingClientRect().top;
+      jrList.style.setProperty('--fill', `${Math.max(0, Math.min(reached - first, last - first))}px`);
+      jrItems.forEach((item, i) => item.classList.toggle('is-reached', reduceMotion || jrDots[i].getBoundingClientRect().top < trigger));
+    }
+
+    const jrQueue = () => { if (!jrTicking) { jrTicking = true; requestAnimationFrame(jrUpdate); } };
+    window.addEventListener('scroll', jrQueue, { passive: true });
+    window.addEventListener('resize', jrQueue);
+    window.addEventListener('load', jrQueue);
+    jrUpdate();
+  }
+
+  
+  /* ---------- Our Blogs: arrows change the featured article and the two listed below ---------- */
+  const blgSlides = [...document.querySelectorAll('.blg__slide')];
+  if (blgSlides.length) {
+    const blgItems = [...document.querySelectorAll('.blg__item')];
+    const blgList = document.querySelector('.blg__list');
+    const blgCount = document.querySelector('.blg__count b');
+    const total = blgSlides.length;
+    let blgIndex = 0;
+
+    function showBlog(next, animate) {
+      blgIndex = (next + total) % total;
+      blgSlides.forEach((slide, i) => {
+        const on = i === blgIndex;
+        slide.classList.toggle('is-active', on);
+        slide.tabIndex = on ? 0 : -1;
+        slide.setAttribute('aria-hidden', String(!on));
+      });
+      // The list always shows the two articles that follow the featured one
+      blgItems.forEach((item, i) => {
+        const pos = (i - blgIndex - 1 + total) % total;
+        item.style.order = pos;
+        item.hidden = pos > 1;
+        item.classList.toggle('is-last', pos === 1);
+        item.querySelectorAll('a').forEach(a => { a.tabIndex = pos > 1 ? -1 : 0; });
+      });
+      blgCount.textContent = String(blgIndex + 1).padStart(2, '0');
+      if (animate && !reduceMotion) {
+        blgList.classList.remove('is-swap');
+        void blgList.offsetWidth;                          // restart the animation
+        blgList.classList.add('is-swap');
+      }
+    }
+
+    document.querySelector('.blg__arrow--prev').addEventListener('click', () => showBlog(blgIndex - 1, true));
+    document.querySelector('.blg__arrow--next').addEventListener('click', () => showBlog(blgIndex + 1, true));
+    showBlog(0, false);
+  }
+
+  /* Hero headline: typewriter that cycles through the phrases */
+  (function () {
+    const box = document.querySelector('.hx-type');
+    if (!box) return;
+    const out = box.querySelector('.hx-type__text');
+    let phrases = [];
+    try { phrases = JSON.parse(box.getAttribute('data-phrases') || '[]'); } catch (e) {}
+    if (!phrases.length || reduceMotion) return;   // reduced motion: keep the first phrase, no typing
+    let i = 0, n = 0, deleting = false;
+    function tick() {
+      if (document.hidden) { setTimeout(tick, 400); return; }
+      const word = phrases[i];
+      n += deleting ? -1 : 1;
+      out.textContent = word.slice(0, n) || '\u200b';
+      box.classList.toggle('is-typing', n > 0 && n < word.length);
+      let wait = deleting ? 32 : 70 + Math.random() * 55;
+      if (!deleting && n === word.length) { deleting = true; wait = 1900; }
+      else if (deleting && n === 0) { deleting = false; i = (i + 1) % phrases.length; wait = 380; }
+      setTimeout(tick, wait);
+    }
+    n = phrases[0].length; deleting = true;      // first phrase is already shown: pause, then erase it
+    setTimeout(tick, 1900);
+  })();
 })();

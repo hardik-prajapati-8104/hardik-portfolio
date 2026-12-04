@@ -14,6 +14,7 @@
   <link href="{{ url('public/assets/files/aos.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/style.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/home.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/home-slider.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/about.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/contact.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/process.css') }}" rel="stylesheet">
@@ -21,7 +22,7 @@
   <link href="{{ url('public/assets/css/experience.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/services.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
-  <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet"> 
 </head>
 <body>
 
@@ -38,10 +39,13 @@
     <script src="{{ url('public/assets/files/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ url('public/assets/files/aos.js') }}"></script>
     <script src="{{ url('public/assets/js/main.js') }}"></script>
-    <script src="{{ url('public/assets/js/home.js') }}"></script>
+    <script src="{{ url('public/assets/js/home.js') }}"></script> 
+    <script src="{{ url('public/assets/js/home-slider.js') }}"></script>
     <script src="{{ url('public/assets/js/about.js') }}"></script>
     <script src="{{ url('public/assets/js/contact.js') }}"></script>
     <script src="{{ url('public/assets/js/process.js') }}"></script>
+    <script src="{{ url('public/assets/js/hero.js') }}"></script>
+
     @stack('scripts')
    
 </body>

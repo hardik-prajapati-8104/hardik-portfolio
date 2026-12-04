@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardik Prajapati | Websites made simple</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link href="{{ url('public/assets/files/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/files/bootstrap-icons.min.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/files/aos.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/style.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/home.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/about.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/contact.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/process.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/work.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/experience.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/services.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
+</head>
+<body>
+
+    @include('frontend.elements.header-menu')
+
+    <main>
+
+        @yield('content')
+
+    </main>
+
+    @include('frontend.elements.footer')
+
+    <script src="{{ url('public/assets/files/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ url('public/assets/files/aos.js') }}"></script>
+    <script src="{{ url('public/assets/js/main.js') }}"></script>
+    <script src="{{ url('public/assets/js/home.js') }}"></script>
+    <script src="{{ url('public/assets/js/about.js') }}"></script>
+    <script src="{{ url('public/assets/js/contact.js') }}"></script>
+    <script src="{{ url('public/assets/js/process.js') }}"></script>
+    @stack('scripts')
+   
+</body>
+
+</html>

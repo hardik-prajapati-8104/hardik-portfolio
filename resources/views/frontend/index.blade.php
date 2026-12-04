@@ -2,572 +2,951 @@
 
 @section('content')
 
-    <!-- ========== HERO WITH INTERACTIVE DOT FIELD ========== -->
-    <section class="h-hero" id="home">
-      <canvas id="field" aria-hidden="true"></canvas>
-      <div class="container-fluid page-pad h-hero__inner">
-        <p class="badge-pill" data-aos="fade-down"><span></span> Open for new projects</p>
-        <h1 class="h-title">
-          <span class="line"><span>We craft</span> <span class="pic pic--1" aria-hidden="true"><i
-                class="bi bi-palette"></i></span> <span>websites</span></span>
-          <span class="line"><span>that</span> <span class="pic pic--2" aria-hidden="true"><i
-                class="bi bi-lightning-charge-fill"></i></span> <span>move</span> <span class="amp">&amp;</span></span>
-          <span class="line"><em>mean something</em></span>
-        </h1>
-        <p class="h-lead" data-aos="fade-up" data-aos-delay="500">Design and development for businesses that want to look
-          clear, modern and easy to trust.</p>
-        <div class="d-flex flex-wrap justify-content-center gap-3" data-aos="fade-up" data-aos-delay="600">
-          <a href="#brief" class="btn btn-pill btn-brand magnetic"><i class="bi bi-stars"></i> Plan your website</a>
-          <a href="work.html" class="btn btn-pill btn-chat magnetic"><i class="bi bi-grid"></i> See our work</a>
-        </div>
-      </div>
-    </section>
+      <!-- ========== HERO SLIDER (3 slides: content on the left, video on the right, own background colour per slide) ==========
+       HOW TO MANAGE: every slide is one item of $heroSlides. Add, remove or edit items (keep 3 or any number you like).
+       LATER (dynamic): replace this array with a database query, for example
+           $heroSlides = \App\Models\HeroSlide::where('active', 1)->orderBy('sort')->get()->map->toArray()->all();
+       and keep the markup below unchanged. Video + poster files live in public/assets/videos/.
+       theme: light | dark | sand (colours are in home.css, search "hv__slide[data-theme"). JS: public/assets/js/hero.js -->
+  @php
+    $heroSlides = [
+      [
+        'theme'   => 'light',
+        'eyebrow' => 'Business websites',
+        'title'   => 'Websites that <mark>look clear</mark> and win customer trust',
+        'text'    => 'Design and development for businesses that want to look modern and easy to trust. One experienced developer, a fixed-price quote and a working website in weeks.',
+        'buttons' => [
+          ['label' => 'Plan your website', 'url' => 'contact', 'style' => 'solid'],
+          ['label' => 'Explore our work',  'url' => 'work',    'style' => 'link'],
+        ],
+        'video'   => 'slide-1.mp4',
+        'poster'  => 'slide-1-poster.jpg',
+        'alt'     => 'Project cards drifting past a Core Web Vitals report with all checks passed',
+      ],
+      [
+        'theme'   => 'dark',
+        'eyebrow' => 'Web apps and CRM',
+        'title'   => 'Custom web apps, CRMs and dashboards built around your team',
+        'text'    => 'Laravel-based tools that replace spreadsheets and manual follow-ups, with secure logins, clear reports and workflows that fit the way you already work.',
+        'note'    => 'Laravel &middot; MySQL &middot; REST APIs',
+        'buttons' => [
+          ['label' => 'View our services', 'url' => 'services', 'style' => 'solid'],
+        ],
+        'video'   => 'slide-2.mp4',
+        'poster'  => 'slide-2-poster.jpg',
+        'alt'     => 'Dashboard tiles with charts, tasks and code floating on a dark background',
+      ],
+      [
+        'theme'   => 'sand',
+        'eyebrow' => 'Online stores and SEO',
+        'title'   => 'Online stores and <mark>search&#8209;friendly</mark> sites that keep growing',
+        'text'    => 'WooCommerce and Shopify stores with secure payments, fast mobile pages and clean SEO foundations, ready for launch day and the months after.',
+        'buttons' => [
+          ['label' => 'Start your store', 'url' => 'contact', 'style' => 'solid'],
+        ],
+        'badge'   => ['icon' => 'bi-shield-check', 'title' => 'Fixed-price quotes', 'sub' => 'Clear scope, launch in weeks'],
+        'video'   => 'slide-3.mp4',
+        'poster'  => 'slide-3-poster.jpg',
+        'alt'     => 'An online store where a product is added to the cart and the order is confirmed',
+      ],
+    ];
+  @endphp
 
-    <!-- ========== CONCEPT BRAND STRIP ========== -->
-    <div class="strip" aria-hidden="true">
-      <div class="strip__track">
-        <div><span><i class="bi bi-flower1"></i> Bloom</span><span><i class="bi bi-heart-half"></i> Kindred
-            Circle</span><span><i class="bi bi-sun"></i> Sunmoss</span><span><i class="bi bi-water"></i>
-            Tidewell</span><span><i class="bi bi-triangle"></i> Northpeak</span><span><i class="bi bi-bag-heart"></i>
-            Plumcart</span></div>
-        <div><span><i class="bi bi-flower1"></i> Bloom</span><span><i class="bi bi-heart-half"></i> Kindred
-            Circle</span><span><i class="bi bi-sun"></i> Sunmoss</span><span><i class="bi bi-water"></i>
-            Tidewell</span><span><i class="bi bi-triangle"></i> Northpeak</span><span><i class="bi bi-bag-heart"></i>
-            Plumcart</span></div>
-      </div>
+  <section class="hv" id="home" data-theme="{{ $heroSlides[0]['theme'] }}" data-interval="7000" aria-roledescription="carousel" aria-label="Introduction">
+    <div class="hv__stage">
+      @foreach ($heroSlides as $i => $s)
+        @php $tag = $i === 0 ? 'h1' : 'h2'; @endphp
+        <article class="hv__slide{{ $i === 0 ? ' is-active' : '' }}" data-theme="{{ $s['theme'] }}" role="group" aria-roledescription="slide" aria-label="{{ $i + 1 }} of {{ count($heroSlides) }}"@if ($i > 0) aria-hidden="true"@endif>
+          <div class="container-fluid page-pad hv__inner">
+            <div class="row align-items-center g-4 g-lg-5">
+              <div class="col-lg-6 hv__copy">
+                @if (!empty($s['eyebrow']))<p class="hv__eyebrow">{{ $s['eyebrow'] }}</p>@endif
+                <{{ $tag }} class="hv__title">{!! $s['title'] !!}</{{ $tag }}>
+                <p class="hv__text">{{ $s['text'] }}</p>
+                @if (!empty($s['note']))<p class="hv__note">{!! $s['note'] !!}</p>@endif
+                <div class="hv__actions">
+                  @foreach ($s['buttons'] as $btn)
+                    @if (($btn['style'] ?? 'solid') === 'link')
+                      <a href="{{ url($btn['url']) }}" class="hv__link">{{ $btn['label'] }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    @else
+                      <a href="{{ url($btn['url']) }}" class="btn hv__btn">{{ $btn['label'] }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    @endif
+                  @endforeach
+                </div>
+                @if (!empty($s['badge']))
+                  <div class="hv__badge">
+                    <span class="hv__badge-ico"><i class="bi {{ $s['badge']['icon'] }}" aria-hidden="true"></i></span>
+                    <span><b>{{ $s['badge']['title'] }}</b><small>{{ $s['badge']['sub'] }}</small></span>
+                  </div>
+                @endif
+              </div>
+
+              <div class="col-lg-6 hv__media">
+                <div class="hv__video">
+                  <video muted loop playsinline preload="{{ $i === 0 ? 'auto' : 'none' }}" poster="{{ url('public/assets/videos/' . $s['poster']) }}" aria-label="{{ $s['alt'] }}">
+                    <source src="{{ url('public/assets/videos/' . $s['video']) }}" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      @endforeach
+
     </div>
 
-    <!-- ========== HOW WE WORK (3 feature cards) ========== -->
-    <section class="wwd section container-fluid page-pad" id="approach">
-      <div class="wwd__head">
-        <p class="wwd__tag" data-aos="fade-down"><i class="bi bi-stars" aria-hidden="true"></i> How we work</p>
-        <h2 class="wwd__title" data-aos="fade-up">How we actually <em>work.</em></h2>
-        <p class="wwd__lead" data-aos="fade-up" data-aos-delay="100">We build clear, fast websites and web apps for
-          growing businesses. <strong>One experienced developer</strong> works directly with you, from the first sketch to
-          launch and the updates that follow.</p>
+    <!-- bullets: outside the hero, bottom centre (auto-slide only, no arrows) -->
+    <div class="hv__controls">
+      <div class="hv__bars" role="tablist" aria-label="Choose slide">
+        @foreach ($heroSlides as $i => $s)
+          <button type="button" class="hv__bar{{ $i === 0 ? ' is-current' : '' }}" aria-label="Go to slide {{ $i + 1 }}"@if ($i === 0) aria-current="true"@endif><span></span></button>
+        @endforeach
+      </div>
+    </div>
+  </section>
+
+    <!-- ========== TRUST STRIP: intro line + endlessly sliding logos (CSS only, pauses on hover) ==========
+         Add or remove logos in the $stripLogos list. Speed: --hvm-speed in home.css. -->
+  @php
+    $stripLogos = [
+      ['laravel', 'Laravel'], ['wordpress', 'WordPress'], ['shopify', 'Shopify'], ['woocommerce', 'WooCommerce'],
+      ['react', 'React'], ['nodedotjs', 'Node.js'], ['php', 'PHP'], ['mysql', 'MySQL'],
+      ['javascript', 'JavaScript'], ['bootstrap', 'Bootstrap'], ['tailwindcss', 'Tailwind CSS'], ['figma', 'Figma'],
+      ['stripe', 'Stripe'], ['razorpay', 'Razorpay'], ['googleanalytics', 'Google Analytics'], ['github', 'GitHub'],
+    ];
+  @endphp
+  <section class="hvm" aria-label="Technologies we build with">
+    <p class="hvm__text">
+      <strong>Hardik Prajapati is a full-stack web developer focused on business growth.</strong>
+      Websites, stores and custom apps are planned, designed and built by one person. These are some of the tools we build with.
+    </p>
+    <div class="hvm__viewport">
+      <div class="hvm__track">
+        @foreach ([false, true] as $copy)
+          <ul class="hvm__group"@if ($copy) aria-hidden="true"@endif>
+            @foreach ($stripLogos as $logo)
+              <li class="hvm__item"><img src="{{ url('public/assets/img/tech/' . $logo[0] . '.svg') }}" alt="" width="30" height="30" loading="lazy" decoding="async"><span>{{ $logo[1] }}</span></li>
+            @endforeach
+          </ul>
+        @endforeach
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== ABOUT US (skills | portrait | intro + social links) ==========
+         Photo: save your picture as public/assets/img/hardik-prajapati.jpg (portrait, about 800 x 1000 px).
+         Until it exists, a monogram card is shown instead.
+         Social links: replace the "#" addresses with your own profile URLs. -->
+  <section class="ab section" id="about-us" aria-labelledby="ab-title">
+    <div class="container-fluid page-pad">
+      <div class="ab__head">
+        <p class="eyebrow" data-aos="fade-up">About Us</p>
+        <h2 class="ab__title" id="ab-title" data-aos="fade-up" data-aos-delay="80">One developer, <em>the whole build</em>
+        </h2>
       </div>
 
-      <div class="wwd__grid">
-        <!-- Card 1 -->
-        <article class="wwd-card wwd-card--peach" data-aos="fade-up">
-          <span class="wwd-card__icon" aria-hidden="true"><i class="bi bi-person-gear"></i></span>
-          <h3>A hands-on developer</h3>
-          <p>Not a faceless agency or a ticket queue. One experienced builder who joins your conversation, learns how your
-            business works and owns the result.</p>
-          <div class="wwd-card__visual wwd-people" aria-hidden="true">
-            <span class="wwd-people__stack">
-              <i class="bi bi-palette"></i><i class="bi bi-code-slash"></i><i class="bi bi-chat-dots"></i><i
-                class="bi bi-shield-check"></i>
+      <div class="ab__grid">
+        <!-- left: quote -->
+        <div class="ab__quote" data-aos="fade-up">
+          <blockquote class="ab__big">
+            <p>&ldquo;Websites should solve problems, <em>not create new ones</em>.&rdquo;</p>
+          </blockquote>
+          <p class="ab__sub">With a background spanning design, development and SEO, I bring a complete perspective to
+            every project, from the first sketch to a site that is live, fast and easy to manage.</p>
+        </div>
+
+        <!-- centre: portrait -->
+        <figure class="ab__photo" data-aos="fade-up" data-aos-delay="100">
+          <span class="ab__frame">
+            <span class="ab__mono" aria-hidden="true">
+              <svg viewBox="0 0 34 32" focusable="false">
+                <path d="M2 3h7v26H2zM21 3h11L19 29H9z" fill="currentColor" />
+              </svg>
+              <b>HP</b>
             </span>
-            <span class="wwd-people__text"><b>1</b> point of contact</span>
-          </div>
-        </article>
+            <img src="{{ url('public/assets/img/hardik-prajapati.jpg') }}" alt="Hardik Prajapati, freelance web developer"
+              width="800" height="1000" loading="lazy" onerror="this.remove()">
+          </span>
+          <figcaption class="ab__status"><i aria-hidden="true"></i> Available for new projects</figcaption>
+        </figure>
 
-        <!-- Card 2 -->
-        <article class="wwd-card wwd-card--blue" data-aos="fade-up" data-aos-delay="120">
-          <span class="wwd-card__icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
-          <h3>Modern tools, clean code</h3>
-          <p>We use proven technology like Laravel, Bootstrap and JavaScript, plus smart tooling, to ship faster without
-            cutting corners on quality.</p>
-          <div class="wwd-card__visual wwd-tools" aria-hidden="true">
-            <span class="wwd-tools__chips">
-              <i class="bi bi-filetype-php"></i><i class="bi bi-bootstrap-fill"></i><i class="bi bi-filetype-js"></i><i
-                class="bi bi-filetype-css"></i><i class="bi bi-git"></i>
-            </span>
-            <span class="wwd-tools__more">+ more tools</span>
-          </div>
-        </article>
+        <!-- right: intro + social -->
+        <div class="ab__intro" data-aos="fade-up" data-aos-delay="200">
+          <p class="ab__text">I design and build websites, web apps and custom CRM systems on my own, so what is
+            planned is exactly what gets built. The goal stays simple: clear, fast products that work well and are easy
+            to manage long after launch.</p>
 
-        <!-- Card 3 -->
-        <article class="wwd-card wwd-card--green" data-aos="fade-up" data-aos-delay="240">
-          <span class="wwd-card__icon" aria-hidden="true"><i class="bi bi-layers"></i></span>
-          <h3>Built around your business</h3>
-          <p>No need to start over. We fit the website around the tools, content and data you already use, and connect
-            everything together.</p>
-          <div class="wwd-card__visual wwd-flow" aria-hidden="true">
-            <span class="wwd-flow__node"><i class="bi bi-cloud"></i></span>
-            <span class="wwd-flow__dots"><i></i><i></i><i></i></span>
-            <span class="wwd-flow__hub"><i class="bi bi-diagram-3-fill"></i></span>
-            <span class="wwd-flow__dots wwd-flow__dots--r"><i></i><i></i><i></i></span>
-            <span class="wwd-flow__node"><i class="bi bi-database"></i></span>
-          </div>
-        </article>
-      </div>
-    </section>
+          <h3 class="ab__name">Hardik Prajapati</h3>
+          <p class="ab__role">Freelance Web Developer</p>
 
-    <!-- ========== BENTO SERVICES ========== -->
-    <section class="section container-fluid page-pad">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" data-aos="fade-up">
-        <div>
-          <p class="eyebrow">What we do</p>
-          <h2 class="section-title mb-0">Everything your site <em>needs</em></h2>
+          <ul class="ab__social" aria-label="Social links">
+            <li data-aos="fade-left" data-aos-delay="250"><a href="#" aria-label="LinkedIn"><span class="ab__net"><i
+                    class="bi bi-linkedin" aria-hidden="true"></i><b>LinkedIn</b></span><span class="ab__go"
+                  aria-hidden="true"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span></a>
+            </li>
+            <li data-aos="fade-left" data-aos-delay="340"><a href="#" aria-label="GitHub"><span class="ab__net"><i
+                    class="bi bi-github" aria-hidden="true"></i><b>GitHub</b></span><span class="ab__go"
+                  aria-hidden="true"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span></a>
+            </li>
+            <li data-aos="fade-left" data-aos-delay="430"><a href="#" aria-label="Instagram"><span class="ab__net"><i
+                    class="bi bi-instagram" aria-hidden="true"></i><b>Instagram</b></span><span class="ab__go"
+                  aria-hidden="true"><i class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span></a>
+            </li>
+            <li data-aos="fade-left" data-aos-delay="520"><a href="https://wa.me/+919173307640" target="_blank"
+                rel="noopener" aria-label="WhatsApp"><span class="ab__net"><i class="bi bi-whatsapp"
+                    aria-hidden="true"></i><b>WhatsApp</b></span><span class="ab__go" aria-hidden="true"><i
+                    class="bi bi-arrow-up-right"></i><i class="bi bi-arrow-up-right"></i></span></a></li>
+          </ul>
         </div>
-        <a href="about.html" class="link-arrow">Who are we? <i class="bi bi-arrow-right"></i></a>
       </div>
-      <div class="bento">
-        <article class="box box--design" data-aos="fade-up">
-          <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <h3>Design</h3>
-          <p>A visual style built around your brand and your content.</p>
-        </article>
-        <article class="box box--code" data-aos="fade-up" data-aos-delay="100">
-          <pre aria-hidden="true"><code id="typed"></code><span class="caret"></span></pre>
-          <h3>Development</h3>
-          <p>Clean, responsive code that is easy to update.</p>
-        </article>
-        <article class="box box--speed" data-aos="fade-up">
-          <svg class="gauge" viewBox="0 0 120 70" aria-hidden="true">
-            <path d="M10 64a50 50 0 0 1 100 0" />
-            <path class="gauge__fill" d="M10 64a50 50 0 0 1 100 0" pathLength="100" />
-            <line class="gauge__needle" x1="60" y1="64" x2="24" y2="64" />
-          </svg>
-          <h3>Speed</h3>
-          <p>Light pages that respect your visitor’s time.</p>
-        </article>
-        <article class="box box--mobile" data-aos="fade-up" data-aos-delay="100">
-          <div class="phone" aria-hidden="true">
-            <div><s></s><s></s><s></s><s></s><s></s><s></s></div>
-          </div>
-          <h3>Mobile first</h3>
-          <p>Comfortable on every screen size.</p>
-        </article>
-        <article class="box box--care" data-aos="fade-up" data-aos-delay="200">
-          <div class="rings" aria-hidden="true"><i class="bi bi-shield-check"></i></div>
-          <h3>Care</h3>
-          <p>Updates and support after launch.</p>
-        </article>
+    </div>
+  </section>
+
+  <!-- ========== TECHNOLOGIES (dark band, category tabs + tool chips) ========== -->
+  <section class="tech section" id="technologies" aria-labelledby="tech-title">
+    <div class="container page-pad">
+      <p class="tech__tag" data-aos="fade-down"><i class="bi bi-stars" aria-hidden="true"></i> Technologies</p>
+      <div class="tech__head">
+        <h2 class="tech__title" id="tech-title" data-aos="fade-up">Technologies that power <em>your website</em></h2>
+        <p class="tech__lead" data-aos="fade-up" data-aos-delay="100">I build on proven frameworks and modern tools to
+          deliver
+          fast, secure and easy-to-maintain websites, with one developer owning the whole stack from design to deployment.
+        </p>
       </div>
-    </section>
 
-    <!-- ========== WHY NOW (numbered points + sticky profile card) ========== -->
-    <section class="why section" id="why-now">
-      <div class="container-fluid page-pad">
-        <div class="why__grid">
-          <div class="why__main">
-            <p class="wwd__tag" data-aos="fade-down"><i class="bi bi-stars" aria-hidden="true"></i> Why now</p>
-            <h2 class="why__title" data-aos="fade-up">Why a custom website finally makes sense for <em>growing
-                businesses</em></h2>
-            <p class="why__lead" data-aos="fade-up" data-aos-delay="100">For years, a custom website meant a big agency, a
-              long wait and an even bigger bill, so many businesses settled for a template. Three things changed that.</p>
-
-            <div class="why__list">
-              <article class="why__item is-active" tabindex="0" data-aos="fade-up">
-                <span class="why__num">01</span>
-                <div>
-                  <h3>Modern tooling</h3>
-                  <p>Modern frameworks and AI-assisted workflows let one developer ship in weeks what used to take months,
-                    so a custom site fits a growing-business budget.</p>
-                </div>
-              </article>
-              <article class="why__item" tabindex="0" data-aos="fade-up" data-aos-delay="100">
-                <span class="why__num">02</span>
-                <div>
-                  <h3>Clean code you own</h3>
-                  <p>Your site is built on Laravel and standard web technology, so it stays fast, easy to update and never
-                    locked to a single platform.</p>
-                </div>
-              </article>
-              <article class="why__item" tabindex="0" data-aos="fade-up" data-aos-delay="200">
-                <span class="why__num">03</span>
-                <div>
-                  <h3>Direct collaboration</h3>
-                  <p>No specs thrown over a wall. You work with the person building your site and see real progress from
-                    the first week.</p>
-                </div>
-              </article>
-            </div>
+      <div class="tech__body" data-aos="fade-up" data-aos-delay="120">
+        <div class="tech__tabs" role="tablist" aria-label="Technology categories" aria-orientation="vertical">
+          <button type="button" class="tech__tab is-active" role="tab" id="tech-tab-frontend"
+            aria-controls="tech-panel-frontend" aria-selected="true"><b>01</b><span>Frontend</span></button>
+          <button type="button" class="tech__tab" role="tab" id="tech-tab-backend" aria-controls="tech-panel-backend"
+            aria-selected="false" tabindex="-1"><b>02</b><span>Back-End</span></button>
+          <button type="button" class="tech__tab" role="tab" id="tech-tab-cms" aria-controls="tech-panel-cms"
+            aria-selected="false" tabindex="-1"><b>03</b><span>CMS &amp; E-commerce</span></button>
+          <button type="button" class="tech__tab" role="tab" id="tech-tab-devops" aria-controls="tech-panel-devops"
+            aria-selected="false" tabindex="-1"><b>04</b><span>Tools &amp; DevOps</span></button>
+          <button type="button" class="tech__tab" role="tab" id="tech-tab-seo" aria-controls="tech-panel-seo"
+            aria-selected="false" tabindex="-1"><b>05</b><span>SEO &amp; Marketing</span></button>
+        </div>
+        <div class="tech__card">
+          <div class="tech__panel is-active" role="tabpanel" id="tech-panel-frontend" aria-labelledby="tech-tab-frontend">
+            <h3>Frontend Development</h3>
+            <p>Fast, responsive interfaces that look sharp on every screen and are easy for you to update.</p>
+            <ul class="tech__chips">
+              <li style="--i:0"><img src="{{ url('public/assets/img/tech/html5.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>HTML5</span></li>
+              <li style="--i:1"><img src="{{ url('public/assets/img/tech/css3.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>CSS3</span></li>
+              <li style="--i:2"><img src="{{ url('public/assets/img/tech/javascript.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>JavaScript</span></li>
+              <li style="--i:3"><img src="{{ url('public/assets/img/tech/bootstrap.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Bootstrap</span></li>
+              <li style="--i:4"><img src="{{ url('public/assets/img/tech/tailwindcss.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>Tailwind CSS</span></li>
+              <li style="--i:5"><img src="{{ url('public/assets/img/tech/react.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>React</span></li>
+              <li style="--i:6"><img src="{{ url('public/assets/img/tech/jquery.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>jQuery</span></li>
+              <li style="--i:7"><img src="{{ url('public/assets/img/tech/sass.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Sass</span></li>
+            </ul>
+            <a href="{{ url('services') }}" class="tech__btn magnetic">Know more <span class="tech__btn-icon"
+                aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
           </div>
+          <div class="tech__panel" role="tabpanel" id="tech-panel-backend" aria-labelledby="tech-tab-backend"
+            aria-hidden="true">
+            <h3>Back-End Development</h3>
+            <p>Secure, well-structured server code, APIs and databases that stay reliable as your traffic grows.</p>
+            <ul class="tech__chips">
+              <li style="--i:0"><img src="{{ url('public/assets/img/tech/php.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>PHP</span></li>
+              <li style="--i:1"><img src="{{ url('public/assets/img/tech/laravel.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Laravel</span></li>
+              <li style="--i:2"><img src="{{ url('public/assets/img/tech/nodedotjs.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Node.js</span></li>
+              <li style="--i:3"><img src="{{ url('public/assets/img/tech/composer.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Composer</span></li>
+              <li style="--i:4"><img src="{{ url('public/assets/img/tech/mysql.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>MySQL</span></li>
+              <li style="--i:5"><img src="{{ url('public/assets/img/tech/postgresql.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>PostgreSQL</span></li>
+              <li style="--i:6"><img src="{{ url('public/assets/img/tech/mongodb.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>MongoDB</span></li>
+              <li style="--i:7"><img src="{{ url('public/assets/img/tech/redis.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Redis</span></li>
+            </ul>
+            <a href="{{ url('services') }}" class="tech__btn magnetic" tabindex="-1">Know more <span
+                class="tech__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+          </div>
+          <div class="tech__panel" role="tabpanel" id="tech-panel-cms" aria-labelledby="tech-tab-cms" aria-hidden="true">
+            <h3>CMS &amp; E-commerce</h3>
+            <p>Stores and content sites your team can manage without writing a line of code.</p>
+            <ul class="tech__chips">
+              <li style="--i:0"><img src="{{ url('public/assets/img/tech/wordpress.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>WordPress</span></li>
+              <li style="--i:1"><img src="{{ url('public/assets/img/tech/elementor.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Elementor</span></li>
+              <li style="--i:2"><img src="{{ url('public/assets/img/tech/shopify.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Shopify</span></li>
+              <li style="--i:3"><img src="{{ url('public/assets/img/tech/woocommerce.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>WooCommerce</span></li>
+              <li style="--i:4"><img src="{{ url('public/assets/img/tech/stripe.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Stripe</span></li>
+              <li style="--i:5"><img src="{{ url('public/assets/img/tech/razorpay.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Razorpay</span></li>
+            </ul>
+            <a href="{{ url('services') }}" class="tech__btn magnetic" tabindex="-1">Know more <span
+                class="tech__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+          </div>
+          <div class="tech__panel" role="tabpanel" id="tech-panel-devops" aria-labelledby="tech-tab-devops"
+            aria-hidden="true">
+            <h3>Tools &amp; DevOps</h3>
+            <p>Version control, hosting and deployment set up properly, so every release is calm and repeatable.</p>
+            <ul class="tech__chips">
+              <li style="--i:0"><img src="{{ url('public/assets/img/tech/git.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Git</span></li>
+              <li style="--i:1"><img src="{{ url('public/assets/img/tech/github.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>GitHub</span></li>
+              <li style="--i:2"><img src="{{ url('public/assets/img/tech/docker.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Docker</span></li>
+              <li style="--i:3"><img src="{{ url('public/assets/img/tech/nginx.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Nginx</span></li>
+              <li style="--i:4"><img src="{{ url('public/assets/img/tech/cloudflare.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>Cloudflare</span></li>
+              <li style="--i:5"><img src="{{ url('public/assets/img/tech/figma.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Figma</span></li>
+              <li style="--i:6"><img src="{{ url('public/assets/img/tech/postman.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Postman</span></li>
+              <li style="--i:7"><img src="{{ url('public/assets/img/tech/npm.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>npm</span></li>
+            </ul>
+            <a href="{{ url('services') }}" class="tech__btn magnetic" tabindex="-1">Know more <span
+                class="tech__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+          </div>
+          <div class="tech__panel" role="tabpanel" id="tech-panel-seo" aria-labelledby="tech-tab-seo" aria-hidden="true">
+            <h3>SEO &amp; Marketing</h3>
+            <p>Tracking, search visibility and campaign tools that show which work brings you customers.</p>
+            <ul class="tech__chips">
+              <li style="--i:0"><img src="{{ url('public/assets/img/tech/googleanalytics.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>Google Analytics</span></li>
+              <li style="--i:1"><img src="{{ url('public/assets/img/tech/googlesearchconsole.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>Search Console</span></li>
+              <li style="--i:2"><img src="{{ url('public/assets/img/tech/googletagmanager.svg') }}" alt="" width="26"
+                  height="26" loading="lazy"><span>Tag Manager</span></li>
+              <li style="--i:3"><img src="{{ url('public/assets/img/tech/googleads.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Google Ads</span></li>
+              <li style="--i:4"><img src="{{ url('public/assets/img/tech/meta.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Meta</span></li>
+              <li style="--i:5"><img src="{{ url('public/assets/img/tech/semrush.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Semrush</span></li>
+              <li style="--i:6"><img src="{{ url('public/assets/img/tech/yoast.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Yoast SEO</span></li>
+              <li style="--i:7"><img src="{{ url('public/assets/img/tech/mailchimp.svg') }}" alt="" width="26" height="26"
+                  loading="lazy"><span>Mailchimp</span></li>
+            </ul>
+            <a href="{{ url('services') }}" class="tech__btn magnetic" tabindex="-1">Know more <span
+                class="tech__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <aside class="why__aside" data-aos="fade-up" data-aos-delay="150">
-            <div class="why__card">
-              <div class="why__photo">
-                <div class="why__who"><b>Hardik Prajapati</b><span>Web Designer &amp; Developer</span></div>
-                <span class="why__glow" aria-hidden="true"></span>
-                <span class="why__chip why__chip--1" aria-hidden="true"><i class="bi bi-code-slash"></i></span>
-                <span class="why__chip why__chip--2" aria-hidden="true"><i class="bi bi-palette"></i></span>
-                <span class="why__chip why__chip--3" aria-hidden="true"><i class="bi bi-lightning-charge-fill"></i></span>
-                <!-- To use your own photo, replace the <svg> below with:
-                           <img src="{{ url('public/assets/images/hardik.jpg') }}" alt="Hardik Prajapati"> -->
-                <div class="why__figure">
-                  <svg viewBox="0 0 320 380" role="img" aria-label="Portrait placeholder">
-                    <defs>
-                      <linearGradient id="whyBody" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stop-color="#6153e6" />
-                        <stop offset="1" stop-color="#3c2fb4" />
-                      </linearGradient>
-                    </defs>
-                    <path d="M24 380c0-86 56-136 136-136s136 50 136 136z" fill="url(#whyBody)" />
-                    <rect x="138" y="196" width="44" height="60" rx="18" fill="#cfc9fa" />
-                    <circle cx="160" cy="146" r="64" fill="#ddd8fc" />
-                    <text x="160" y="330" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif"
-                      font-weight="600" font-size="34" fill="#fff" opacity=".9">&lt;/&gt;</text>
-                  </svg>
-                </div>
+  <!-- ========== OUR JOURNEY (scroll-driven qualification timeline) ==========
+         Sample entries: replace the years, titles, descriptions and facts with your own details. -->
+  <section class="jr section" id="journey" aria-labelledby="jr-title">
+    <div class="container-fluid page-pad">
+      <div class="jr__head">
+        <h2 class="jr__title" id="jr-title" data-aos="fade-up">Our <em>Journey</em></h2>
+        <p class="jr__lead" data-aos="fade-up" data-aos-delay="100">From the first lines of code to building websites for
+          clients: the education, training and experience behind every project, in a short timeline.</p>
+      </div>
+
+      <ol class="jr__list">
+        <li class="jr__track" aria-hidden="true"><span class="jr__fill"></span></li>
+        <li class="jr__item">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--violet" aria-hidden="true">
+            <span class="jr__badge">Education</span>
+            <span class="jr__icon"><i class="bi bi-book"></i></span>
+            <i class="bi bi-book jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Level</dt>
+                <dd>12th, Science</dd>
               </div>
-              <div class="why__quotes" aria-live="polite">
-                <p class="why__quote is-active">&ldquo;Modern tools mean faster launches, not lower quality. You get a
-                  site built properly in weeks, not quarters.&rdquo;</p>
-                <p class="why__quote">&ldquo;Clean code you own: fast pages, easy updates and no platform lock-in.&rdquo;
-                </p>
-                <p class="why__quote">&ldquo;You talk to the person building your site. No middlemen, no lost
-                  messages.&rdquo;</p>
+              <div>
+                <dt>Focus</dt>
+                <dd>Maths &amp; Computer Science</dd>
               </div>
-              <div class="why__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
-            </div>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== SCROLL SHOWCASE ========== -->
-    <section class="show">
-      <div class="container-fluid page-pad">
-        <div class="row g-5">
-          <div class="col-lg-5">
-            <article class="show__item" data-index="0">
-              <span class="show__num">01</span>
-              <p class="eyebrow">Website design · Concept</p>
-              <h3>Calm layouts that explain</h3>
-              <p>A wellness studio concept with soft colour, clear services and a simple booking enquiry.</p>
-              <a href="work.html#projects" class="link-arrow">See the work <i class="bi bi-arrow-right"></i></a>
-              <div class="show__inline"><span class="mock mock--bloom" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-flower1"></i> Bloom</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Grow with calm</strong><em></em><em></em><u></u></span><span
-                          class="mock__art"><i class="bi bi-flower1"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-            </article>
-            <article class="show__item" data-index="1">
-              <span class="show__num">02</span>
-              <p class="eyebrow">E-commerce · Concept</p>
-              <h3>Stores that feel easy</h3>
-              <p>A food brand concept with a product-first layout planned for mobile shoppers.</p>
-              <a href="work.html#projects" class="link-arrow">See the work <i class="bi bi-arrow-right"></i></a>
-              <div class="show__inline"><span class="mock mock--sunmoss" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-sun"></i> Sunmoss</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Goodness in a
-                            jar</strong><em></em><em></em><u></u></span><span class="mock__art"><i
-                            class="bi bi-sun"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-            </article>
-            <article class="show__item" data-index="2">
-              <span class="show__num">03</span>
-              <p class="eyebrow">Web development · Concept</p>
-              <h3>Tools that do the work</h3>
-              <p>A booking dashboard concept with trip listings and date selection.</p>
-              <a href="work.html#projects" class="link-arrow">See the work <i class="bi bi-arrow-right"></i></a>
-              <div class="show__inline"><span class="mock mock--northpeak" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-triangle"></i>
-                          Northpeak</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Plan your next
-                            climb</strong><em></em><em></em><u></u></span><span class="mock__art"><i
-                            class="bi bi-triangle"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-            </article>
+            </dl>
           </div>
-          <div class="col-lg-7 d-none d-lg-block">
-            <div class="show__stage" aria-hidden="true">
-              <div class="show__screen is-active"><span class="mock mock--bloom" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-flower1"></i> Bloom</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Grow with calm</strong><em></em><em></em><u></u></span><span
-                          class="mock__art"><i class="bi bi-flower1"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-              <div class="show__screen"><span class="mock mock--sunmoss" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-sun"></i> Sunmoss</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Goodness in a
-                            jar</strong><em></em><em></em><u></u></span><span class="mock__art"><i
-                            class="bi bi-sun"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-              <div class="show__screen"><span class="mock mock--northpeak" aria-hidden="true">
-                  <span class="mock__bar"><i></i><i></i><i></i></span>
-                  <span class="mock__screen"><span class="mock__page">
-                      <span class="mock__nav"><b><i class="bi bi-triangle"></i>
-                          Northpeak</b><em></em><em></em><em></em></span>
-                      <span class="mock__hero"><span><strong>Plan your next
-                            climb</strong><em></em><em></em><u></u></span><span class="mock__art"><i
-                            class="bi bi-triangle"></i></span></span>
-                      <span class="mock__row"><s></s><s></s><s></s></span>
-                      <span class="mock__band"></span>
-                      <span class="mock__row mock__row--two"><s></s><s></s></span>
-                      <span class="mock__foot"></span>
-                    </span></span>
-                </span></div>
-            </div>
+          <div class="jr__text">
+            <p class="jr__year">2017</p>
+            <h3>Higher Secondary, Science</h3>
+            <p>Where it started: mathematics, logic and a first look at computer science that turned curiosity about
+              websites into a clear goal.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== HOW IT WORKS (centered intro + animated 3-step timeline) ========== -->
-    <section class="how section" id="how-it-works">
-      <div class="container-fluid page-pad">
-        <div class="how__head">
-          <p class="wwd__tag" data-aos="fade-down"><i class="bi bi-signpost-split" aria-hidden="true"></i> How it works
-          </p>
-          <h2 class="how__title" data-aos="fade-up">No guesswork, no delays.<br> <em>Just results.</em></h2>
-          <p class="how__lead" data-aos="fade-up" data-aos-delay="100">Design, development and launch are handled by one
-            experienced developer. You bring the idea, we bring the working website.</p>
-          <a href="#brief" class="how__cta magnetic" data-aos="fade-up" data-aos-delay="200">Get a quote <span
-              class="how__cta-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
-        </div>
-
-        <div class="how__card" data-aos="fade-up" data-aos-delay="100">
-          <ol class="how__steps">
-            <li class="how__step" tabindex="0" data-aos="fade-up" data-aos-delay="250">
-              <span class="how__icon" aria-hidden="true"><i class="bi bi-search"></i></span>
-              <h3>Discover &amp; Plan</h3>
-              <p>We learn about your business, goals and audience, then agree on the pages, features and a clear plan. You
-                finish week one with a fixed-price quote.</p>
-            </li>
-            <li class="how__step" tabindex="0" data-aos="fade-up" data-aos-delay="400">
-              <span class="how__icon" aria-hidden="true"><i class="bi bi-window-sidebar"></i></span>
-              <h3>Design &amp; Build · Weeks&nbsp;1–3</h3>
-              <p>Your site is designed and built in stages, with working previews you can click through early. Feedback is
-                folded in quickly so nothing drifts.</p>
-            </li>
-            <li class="how__step" tabindex="0" data-aos="fade-up" data-aos-delay="550">
-              <span class="how__icon" aria-hidden="true"><i class="bi bi-rocket-takeoff"></i></span>
-              <h3>Launch &amp; Own</h3>
-              <p>We go live, hand over full ownership and explain everything. After launch you can run the site yourself
-                or keep us on for updates and support.</p>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== BRIEF BUILDER ========== -->
-    <section class="section container-fluid page-pad" id="brief">
-      <div class="brief">
-        <div class="row g-4 g-lg-5">
-          <div class="col-lg-7" data-aos="fade-right">
-            <p class="eyebrow">Plan your website</p>
-            <h2 class="section-title">Tell us what you <em>need</em></h2>
-            <form id="briefForm">
-              <fieldset class="my-4">
-                <legend>Project type</legend>
-                <div class="d-flex flex-wrap gap-2"><input type="radio" class="btn-check" name="type" id="t0"
-                    value="Website design" checked><label class="chip" for="t0">Website design</label><input type="radio"
-                    class="btn-check" name="type" id="t1" value="Web development"><label class="chip" for="t1">Web
-                    development</label><input type="radio" class="btn-check" name="type" id="t2" value="E-commerce"><label
-                    class="chip" for="t2">E-commerce</label><input type="radio" class="btn-check" name="type" id="t3"
-                    value="Redesign"><label class="chip" for="t3">Redesign</label></div>
-              </fieldset>
-              <fieldset>
-                <legend>Features</legend>
-                <div class="d-flex flex-wrap gap-2"><input type="checkbox" class="btn-check" name="feature" id="f0"
-                    value="Contact form"><label class="chip" for="f0">Contact form</label><input type="checkbox"
-                    class="btn-check" name="feature" id="f1" value="Animations"><label class="chip"
-                    for="f1">Animations</label><input type="checkbox" class="btn-check" name="feature" id="f2"
-                    value="Online payments"><label class="chip" for="f2">Online payments</label><input type="checkbox"
-                    class="btn-check" name="feature" id="f3" value="Blog"><label class="chip" for="f3">Blog</label><input
-                    type="checkbox" class="btn-check" name="feature" id="f4" value="Admin panel"><label class="chip"
-                    for="f4">Admin panel</label><input type="checkbox" class="btn-check" name="feature" id="f5"
-                    value="SEO basics"><label class="chip" for="f5">SEO basics</label></div>
-              </fieldset>
-            </form>
+        </li>
+        <li class="jr__item jr__item--rev">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--orange" aria-hidden="true">
+            <span class="jr__badge">Education</span>
+            <span class="jr__icon"><i class="bi bi-mortarboard"></i></span>
+            <i class="bi bi-mortarboard jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Duration</dt>
+                <dd>3 years</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Web &amp; Databases</dd>
+              </div>
+            </dl>
           </div>
-          <div class="col-lg-5" data-aos="fade-left">
-            <div class="ticket" aria-live="polite">
-              <small>Your project brief</small>
-              <h3 id="briefType">Website design</h3>
-              <ul id="briefList"></ul>
-              <a href="contact.html#message" id="briefSend" class="btn btn-pill btn-light">Continue to contact <i
-                  class="bi bi-arrow-right"></i></a>
-            </div>
+          <div class="jr__text">
+            <p class="jr__year">2020</p>
+            <h3>Bachelor&rsquo;s in Computer Applications</h3>
+            <p>Three years of programming fundamentals, databases and web technologies, finished with a complete working
+              web application as the final project.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== PROCESS TEASER ========== -->
-    <section class="container-fluid page-pad">
-      <div class="text-center mb-4" data-aos="fade-up">
-        <p class="eyebrow">How it works</p>
-        <h2 class="section-title">Five steps, <em>no confusion</em></h2>
-      </div>
-      <ol class="flow">
-        <li data-aos="fade-up" data-aos-delay="0"><a href="process.html"><span>01</span>Discover<i
-              class="bi bi-arrow-up-right"></i></a></li>
-        <li data-aos="fade-up" data-aos-delay="100"><a href="process.html"><span>02</span>Plan<i
-              class="bi bi-arrow-up-right"></i></a></li>
-        <li data-aos="fade-up" data-aos-delay="200"><a href="process.html"><span>03</span>Design<i
-              class="bi bi-arrow-up-right"></i></a></li>
-        <li data-aos="fade-up" data-aos-delay="300"><a href="process.html"><span>04</span>Develop<i
-              class="bi bi-arrow-up-right"></i></a></li>
-        <li data-aos="fade-up" data-aos-delay="400"><a href="process.html"><span>05</span>Launch<i
-              class="bi bi-arrow-up-right"></i></a></li>
+        </li>
+        <li class="jr__item">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--teal" aria-hidden="true">
+            <span class="jr__badge">Certification</span>
+            <span class="jr__icon"><i class="bi bi-award"></i></span>
+            <i class="bi bi-award jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Type</dt>
+                <dd>Professional course</dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd>PHP &middot; Laravel &middot; MySQL</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="jr__text">
+            <p class="jr__year">2021</p>
+            <h3>Full Stack Web Development Course</h3>
+            <p>Hands-on training in HTML, CSS, JavaScript, PHP and Laravel, building real projects from start to finish
+              instead of small exercises.</p>
+          </div>
+        </li>
+        <li class="jr__item jr__item--rev">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--ink" aria-hidden="true">
+            <span class="jr__badge">Experience</span>
+            <span class="jr__icon"><i class="bi bi-briefcase"></i></span>
+            <i class="bi bi-briefcase jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Role</dt>
+                <dd>Web Developer</dd>
+              </div>
+              <div>
+                <dt>Work</dt>
+                <dd>Client websites</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="jr__text">
+            <p class="jr__year">2022</p>
+            <h3>Junior Web Developer</h3>
+            <p>First professional role: client websites and admin panels built in a team, learning code reviews, deadlines
+              and clear communication.</p>
+          </div>
+        </li>
+        <li class="jr__item">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--violet" aria-hidden="true">
+            <span class="jr__badge">Experience</span>
+            <span class="jr__icon"><i class="bi bi-rocket-takeoff"></i></span>
+            <i class="bi bi-rocket-takeoff jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Services</dt>
+                <dd>Web &middot; CRM &middot; SEO</dd>
+              </div>
+              <div>
+                <dt>Clients</dt>
+                <dd>Direct, one to one</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="jr__text">
+            <p class="jr__year">2024</p>
+            <h3>Independent Developer</h3>
+            <p>Started working directly with business owners, taking each website from the first call to launch: design,
+              development, SEO basics and support.</p>
+          </div>
+        </li>
+        <li class="jr__item jr__item--rev">
+          <span class="jr__dot" aria-hidden="true"></span>
+          <div class="jr__visual jr__visual--orange" aria-hidden="true">
+            <span class="jr__badge">Always learning</span>
+            <span class="jr__icon"><i class="bi bi-stars"></i></span>
+            <i class="bi bi-stars jr__mark"></i>
+            <dl class="jr__facts">
+              <div>
+                <dt>Learning</dt>
+                <dd>Performance &amp; Accessibility</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd>Open for new projects</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="jr__text">
+            <p class="jr__year">Today</p>
+            <h3>Building what comes next</h3>
+            <p>Keeping up with new Laravel releases, performance, accessibility and marketing tools, so your website keeps
+              getting better after launch.</p>
+          </div>
+        </li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <!-- ========== FAQ ========== -->
-    <section class="qa section" id="faq">
-      <div class="container-fluid page-pad">
-        <div class="qa__grid">
-          <div class="qa__intro">
-            <p class="wwd__tag" data-aos="fade-down"><i class="bi bi-question-circle" aria-hidden="true"></i> FAQ</p>
-            <h2 class="qa__title" data-aos="fade-up">Common <br class="d-none d-lg-block">Questions.</h2>
-            <p class="qa__lead" data-aos="fade-up" data-aos-delay="100">The things clients ask before booking a call.</p>
-            <a href="{{ url('contact') }}" class="how__cta magnetic" data-aos="fade-up" data-aos-delay="200">Contact us
-              <span class="how__cta-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+  <!-- ========== CASE STUDIES (staggered project cards) ==========
+         Concept projects: edit titles / tags here. Every card links to the Work page. -->
+  <section class="cs section" id="case-studies" aria-labelledby="cs-title">
+    <div class="container-fluid page-pad">
+      <div class="cs__layout">
+        <div class="cs__left">
+          <div class="cs__head">
+            <h2 class="cs__title" id="cs-title" data-aos="fade-up">Where your ambition meets <em>well-built websites</em>
+            </h2>
+            <p class="cs__lead" data-aos="fade-up" data-aos-delay="100">A selection of projects across design,
+              development, e-commerce and CRM.</p>
           </div>
+          <div class="cs__cols">
+            <div class="cs__col cs__col--one">
+              <a href="{{ url('work') }}" class="cs__card cs__card--tall" data-aos="fade-up">
+                <span class="cs__mock cs__mock--bloom" aria-hidden="true"><span
+                    class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span
+                      class="cs__nav"><b>Bloom</b><em></em><em></em><em></em></span><span
+                      class="cs__hero"><span><strong>Calm care, made simple</strong><em></em><em></em><u></u></span><span
+                        class="cs__art"><i class="bi bi-flower1"></i></span></span><span
+                      class="cs__row"><s></s><s></s><s></s></span></span></span>
+                <span class="cs__tag">Website design</span>
+                <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                <h3>A Calm, Easy-to-Read Website for a Wellness Studio</h3>
+              </a>
+              <a href="{{ url('work') }}" class="cs__card cs__card--tall" data-aos="fade-up">
+                <span class="cs__mock cs__mock--tidewell" aria-hidden="true"><span
+                    class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span
+                      class="cs__nav"><b>Tidewell</b><em></em><em></em><em></em></span><span
+                      class="cs__hero"><span><strong>Home care you can trust</strong><em></em><em></em><u></u></span><span
+                        class="cs__art"><i class="bi bi-water"></i></span></span><span
+                      class="cs__row"><s></s><s></s><s></s></span></span></span>
+                <span class="cs__tag">Website design</span>
+                <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                <h3>Plain-Language Website for a Home Care Provider</h3>
+              </a>
+            </div>
+            <div class="cs__col cs__col--two">
+              <a href="{{ url('work') }}" class="cs__card cs__card--wide" data-aos="fade-up">
+                <span class="cs__mock cs__mock--sunmoss" aria-hidden="true"><span
+                    class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span
+                      class="cs__nav"><b>Sunmoss</b><em></em><em></em><em></em></span><span class="cs__band"></span><span
+                      class="cs__row cs__row--shop"><s></s><s></s><s></s></span><span
+                      class="cs__row cs__row--shop"><s></s><s></s><s></s></span></span></span>
+                <span class="cs__tag">E-commerce</span>
+                <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                <h3>Online Store for a Small Food Brand</h3>
+              </a>
+              <a href="{{ url('work') }}" class="cs__card cs__card--wide" data-aos="fade-up">
+                <span class="cs__mock cs__mock--kindred" aria-hidden="true"><span
+                    class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span
+                      class="cs__nav"><b>Kindred</b><em></em><em></em><em></em></span><span
+                      class="cs__hero"><span><strong>Care that feels close</strong><em></em><em></em><u></u></span><span
+                        class="cs__art"><i class="bi bi-heart-half"></i></span></span><span
+                      class="cs__row"><s></s><s></s><s></s></span></span></span>
+                <span class="cs__tag">Web development</span>
+                <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                <h3>Community Care Website with Clear Paths to Support</h3>
+              </a>
+              <a href="{{ url('work') }}" class="cs__card cs__card--wide" data-aos="fade-up">
+                <span class="cs__mock cs__mock--plumcart" aria-hidden="true"><span
+                    class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span
+                      class="cs__nav"><b>Plumcart</b><em></em><em></em><em></em></span><span class="cs__band"></span><span
+                      class="cs__row cs__row--shop"><s></s><s></s><s></s></span><span
+                      class="cs__row cs__row--shop"><s></s><s></s><s></s></span></span></span>
+                <span class="cs__tag">E-commerce</span>
+                <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+                <h3>Fashion Shop with Bold Visuals and Quick Filtering</h3>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="cs__right">
+          <a href="{{ url('work') }}" class="cs__card cs__card--feature" data-aos="fade-up" data-aos-delay="100">
+            <span class="cs__mock cs__mock--northpeak" aria-hidden="true"><span
+                class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span class="cs__dash"><span
+                    class="cs__side"><i></i><i></i><i></i><i></i></span><span class="cs__main"><span
+                      class="cs__kpis"><s></s><s></s><s></s></span><span class="cs__chart"><i style="--h:36%"></i><i
+                        style="--h:58%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:52%"></i><i
+                        style="--h:86%"></i><i style="--h:64%"></i></span></span></span></span></span>
+            <span class="cs__tag">Web development</span>
+            <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+            <h3>Northpeak Adventure Booking Dashboard</h3>
+            <span class="cs__btn" aria-hidden="true">Read case study</span>
+          </a>
+          <a href="{{ url('work') }}" class="cs__card cs__card--short" data-aos="fade-up" data-aos-delay="150">
+            <span class="cs__mock cs__mock--orbit" aria-hidden="true"><span
+                class="cs__bar"><i></i><i></i><i></i></span><span class="cs__screen"><span class="cs__dash"><span
+                    class="cs__side"><i></i><i></i><i></i><i></i></span><span class="cs__main"><span
+                      class="cs__kpis"><s></s><s></s><s></s></span><span class="cs__chart"><i style="--h:36%"></i><i
+                        style="--h:58%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:52%"></i><i
+                        style="--h:86%"></i><i style="--h:64%"></i></span></span></span></span></span>
+            <span class="cs__tag">CRM development</span>
+            <span class="cs__arrow" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
+            <h3>Lead Pipeline and Customer Dashboard for a Sales Team</h3>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <div class="qa__list">
-            <div class="qa__item is-open" data-aos="fade-up">
-              <h3 class="qa__q"><button type="button" id="qa1-btn" aria-expanded="true" aria-controls="qa1"><span>What do
-                    you build?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa1" role="region" aria-labelledby="qa1-btn">
-                <div>
-                  <p>We design and develop custom websites and web apps for growing businesses: business sites, landing
-                    pages, online stores, dashboards and admin panels, built with Laravel and modern front-end tools.</p>
-                </div>
+  <!-- ========== OUR BLOGS (one featured post + two latest posts, "View More Blogs" button) ==========
+         Sample posts: replace the titles, dates, categories and links with your own.
+         The post and "View More Blogs" links point to url('blog/...') - change them once your blog page exists. -->
+  <section class="bl section" id="blogs" aria-labelledby="bl-title">
+    <div class="container page-pad">
+      <div class="bl__head">
+        <h2 class="bl__title" id="bl-title" data-aos="fade-up">Our <em>Blogs</em></h2>
+        <p class="bl__lead" data-aos="fade-up" data-aos-delay="100">Practical notes on building fast, clear and
+          search-friendly websites, written from real client projects.</p>
+      </div>
+
+      <div class="bl__grid">
+        <!-- featured post -->
+        <a href="{{ url('blog/laravel-core-web-vitals') }}" class="bl__feature" data-aos="fade-up">
+          <span class="bl__cover" aria-hidden="true">
+            <span class="bl__dots"></span>
+            <span class="bl__headline">
+              <b>Fast by design</b>
+              <span>Core Web Vitals, <br>measured and fixed</span>
+              <i></i>
+            </span>
+            <span class="bl__shot">
+              <span class="bl__shot-bar"><u></u><u></u><u></u><s>yoursite.com</s></span>
+              <span class="bl__shot-body">
+                <span class="bl__score" style="--v:98"><b>98</b><small>Speed</small></span>
+                <span class="bl__score" style="--v:100"><b>100</b><small>Access</small></span>
+                <span class="bl__score" style="--v:100"><b>100</b><small>SEO</small></span>
+                <span class="bl__lines"><i></i><i></i><i></i></span>
+              </span>
+            </span>
+          </span>
+          <span class="bl__feature-info">
+            <span class="bl__tag">Web Development</span>
+            <time class="bl__date" datetime="2026-11-27">Nov 27, 2026</time>
+            <h3 class="bl__feature-title">How We Build Laravel Websites That Score 90+ on Core Web Vitals</h3>
+          </span>
+        </a>
+
+        <!-- latest posts -->
+        <div class="bl__side">
+          <article class="bl__post" data-aos="fade-up" data-aos-delay="80">
+            <div class="bl__meta">
+              <span class="bl__tag bl__tag--orange">SEO</span>
+              <time class="bl__date" datetime="2026-11-12">Nov 12, 2026</time>
+            </div>
+            <h3 class="bl__post-title"><a href="{{ url('blog/technical-seo-basics') }}">Technical SEO Basics Every Small
+                Business Website Needs in 2026</a></h3>
+            <a href="{{ url('blog/technical-seo-basics') }}" class="bl__more">Continue Reading <i
+                class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+
+          <article class="bl__post" data-aos="fade-up" data-aos-delay="160">
+            <div class="bl__meta">
+              <span class="bl__tag bl__tag--teal">Planning</span>
+              <time class="bl__date" datetime="2026-10-21">Oct 21, 2026</time>
+            </div>
+            <h3 class="bl__post-title"><a href="{{ url('blog/website-redesign-checklist') }}">Website Redesign Checklist:
+                12 Things to Review Before You Launch</a></h3>
+            <a href="{{ url('blog/website-redesign-checklist') }}" class="bl__more">Continue Reading <i
+                class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          </article>
+        </div>
+      </div>
+
+      <div class="bl__foot" data-aos="fade-up">
+        <a href="{{ url('blog') }}" class="hx-btn hx-btn--primary">View More Blogs <i class="bi bi-arrow-right"
+            aria-hidden="true"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FAQ ========== -->
+  <section class="qa section" id="faq" aria-labelledby="qa-title">
+    <div class="container page-pad">
+      <div class="qa__head">
+        <h2 class="qa__title" id="qa-title" data-aos="fade-up">Frequently Asked <em>Questions</em></h2>
+        <a href="{{ url('contact') }}" class="how__cta magnetic" data-aos="fade-up" data-aos-delay="100">Still have a
+          question?
+          <span class="how__cta-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+      </div>
+
+      <div class="qa__cols">
+        <div class="qa__col">
+          <div class="qa__item is-open" data-aos="fade-up">
+            <h3 class="qa__q"><button type="button" id="qa1-btn" aria-expanded="true" aria-controls="qa1"><span>What do
+                  you build?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa1" role="region" aria-labelledby="qa1-btn">
+              <div>
+                <p>We design and develop <strong>custom websites and web apps</strong> for growing businesses: business
+                  sites, landing pages, online stores, dashboards and admin panels, built with Laravel and modern
+                  front-end tools.</p>
               </div>
             </div>
-            <div class="qa__item" data-aos="fade-up" data-aos-delay="60">
-              <h3 class="qa__q"><button type="button" id="qa2-btn" aria-expanded="false" aria-controls="qa2"><span>How
-                    long does a website take?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa2" role="region" aria-labelledby="qa2-btn">
-                <div>
-                  <p>Most business websites take about 2 to 4 weeks from kickoff to launch, depending on the number of
-                    pages and features. Larger web apps are scoped and planned separately.</p>
-                </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="70">
+            <h3 class="qa__q"><button type="button" id="qa2-btn" aria-expanded="false" aria-controls="qa2"><span>How long
+                  does a website take?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa2" role="region" aria-labelledby="qa2-btn">
+              <div>
+                <p>Most business websites take <strong>about 2 to 4 weeks</strong> from kickoff to launch, depending on
+                  the number of pages and features. Larger web apps are scoped and planned separately.</p>
               </div>
             </div>
-            <div class="qa__item" data-aos="fade-up" data-aos-delay="120">
-              <h3 class="qa__q"><button type="button" id="qa3-btn" aria-expanded="false" aria-controls="qa3"><span>How is
-                    pricing decided?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa3" role="region" aria-labelledby="qa3-btn">
-                <div>
-                  <p>After a short discovery call we agree on the pages, features and timeline, then send a fixed-price
-                    quote. There are no surprise invoices, and anything outside the plan is quoted before work starts.</p>
-                </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="140">
+            <h3 class="qa__q"><button type="button" id="qa3-btn" aria-expanded="false" aria-controls="qa3"><span>How is
+                  pricing decided?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa3" role="region" aria-labelledby="qa3-btn">
+              <div>
+                <p>After a short discovery call we agree on the pages, features and timeline, then send a
+                  <strong>fixed-price quote</strong>. There are no surprise invoices, and anything outside the plan is
+                  quoted before work starts.</p>
               </div>
             </div>
-            <div class="qa__item" data-aos="fade-up" data-aos-delay="180">
-              <h3 class="qa__q"><button type="button" id="qa4-btn" aria-expanded="false" aria-controls="qa4"><span>Do I
-                    own the website and code?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa4" role="region" aria-labelledby="qa4-btn">
-                <div>
-                  <p>Yes. You own the finished website, its content and the source code. Everything is handed over at
-                    launch, and we explain how it is set up so you are never locked in.</p>
-                </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="210">
+            <h3 class="qa__q"><button type="button" id="qa4-btn" aria-expanded="false" aria-controls="qa4"><span>Do I own
+                  the website and code?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa4" role="region" aria-labelledby="qa4-btn">
+              <div>
+                <p>Yes. You own the finished website, its content and the source code. Everything is handed over at
+                  launch, and we explain how it is set up so <strong>you are never locked in</strong>.</p>
               </div>
             </div>
-            <div class="qa__item" data-aos="fade-up" data-aos-delay="240">
-              <h3 class="qa__q"><button type="button" id="qa5-btn" aria-expanded="false" aria-controls="qa5"><span>Can you
-                    work with my existing tools?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa5" role="region" aria-labelledby="qa5-btn">
-                <div>
-                  <p>Usually, yes. We can connect your site to tools you already use, such as payment gateways, email
-                    services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration.</p>
-                </div>
+          </div>
+        </div>
+        <div class="qa__col">
+          <div class="qa__item" data-aos="fade-up">
+            <h3 class="qa__q"><button type="button" id="qa5-btn" aria-expanded="false" aria-controls="qa5"><span>Can you
+                  work with my existing tools?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa5" role="region" aria-labelledby="qa5-btn">
+              <div>
+                <p>Usually, yes. We can connect your site to tools you already use, such as payment gateways, email
+                  services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration.</p>
               </div>
             </div>
-            <div class="qa__item" data-aos="fade-up" data-aos-delay="300">
-              <h3 class="qa__q"><button type="button" id="qa6-btn" aria-expanded="false" aria-controls="qa6"><span>Will my
-                    site work on mobile and load fast?</span><i class="bi bi-chevron-down"
-                    aria-hidden="true"></i></button></h3>
-              <div class="qa__a" id="qa6" role="region" aria-labelledby="qa6-btn">
-                <div>
-                  <p>Yes. Every site is built mobile-first and checked on common phones, tablets and desktop browsers,
-                    with light pages that load quickly.</p>
-                </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="70">
+            <h3 class="qa__q"><button type="button" id="qa6-btn" aria-expanded="false" aria-controls="qa6"><span>Will my
+                  site work on mobile and load fast?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+            </h3>
+            <div class="qa__a" id="qa6" role="region" aria-labelledby="qa6-btn">
+              <div>
+                <p>Yes. Every site is built <strong>mobile-first</strong> and checked on common phones, tablets and
+                  desktop browsers, with light pages that load quickly.</p>
+              </div>
+            </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="140">
+            <h3 class="qa__q"><button type="button" id="qa7-btn" aria-expanded="false" aria-controls="qa7"><span>Can you
+                  redesign my existing website?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa7" role="region" aria-labelledby="qa7-btn">
+              <div>
+                <p>Yes. We can refresh the design, speed and structure of your current site, keep the content and pages
+                  that work, and move you to a cleaner, faster and easier-to-update build.</p>
+              </div>
+            </div>
+          </div>
+          <div class="qa__item" data-aos="fade-up" data-aos-delay="210">
+            <h3 class="qa__q"><button type="button" id="qa8-btn" aria-expanded="false" aria-controls="qa8"><span>Do you
+                  offer support after launch?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
+            <div class="qa__a" id="qa8" role="region" aria-labelledby="qa8-btn">
+              <div>
+                <p>Yes. After launch you can run the site yourself or keep us on for <strong>updates, fixes and
+                    improvements</strong>, so your website keeps working as your business grows.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <script type="application/ld+json">
-      {
-        "@@context": "https://schema.org",
-        "@@type": "FAQPage",
-        "mainEntity": [
+    </div>
+    <script type="application/ld+json">
           {
-            "@@type": "Question",
-            "name": "What do you build?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "We design and develop custom websites and web apps for growing businesses: business sites, landing pages, online stores, dashboards and admin panels, built with Laravel and modern front-end tools."
-            }
-          },
-          {
-            "@@type": "Question",
-            "name": "How long does a website take?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "Most business websites take about 2 to 4 weeks from kickoff to launch, depending on the number of pages and features. Larger web apps are scoped and planned separately."
-            }
-          },
-          {
-            "@@type": "Question",
-            "name": "How is pricing decided?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "After a short discovery call we agree on the pages, features and timeline, then send a fixed-price quote. There are no surprise invoices, and anything outside the plan is quoted before work starts."
-            }
-          },
-          {
-            "@@type": "Question",
-            "name": "Do I own the website and code?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "Yes. You own the finished website, its content and the source code. Everything is handed over at launch, and we explain how it is set up so you are never locked in."
-            }
-          },
-          {
-            "@@type": "Question",
-            "name": "Can you work with my existing tools?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "Usually, yes. We can connect your site to tools you already use, such as payment gateways, email services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration."
-            }
-          },
-          {
-            "@@type": "Question",
-            "name": "Will my site work on mobile and load fast?",
-            "acceptedAnswer": {
-              "@@type": "Answer",
-              "text": "Yes. Every site is built mobile-first and checked on common phones, tablets and desktop browsers, with light pages that load quickly."
-            }
+            "@@context": "https://schema.org",
+            "@@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@@type": "Question",
+                "name": "What do you build?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "We design and develop custom websites and web apps for growing businesses: business sites, landing pages, online stores, dashboards and admin panels, built with Laravel and modern front-end tools."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "How long does a website take?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Most business websites take about 2 to 4 weeks from kickoff to launch, depending on the number of pages and features. Larger web apps are scoped and planned separately."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "How is pricing decided?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "After a short discovery call we agree on the pages, features and timeline, then send a fixed-price quote. There are no surprise invoices, and anything outside the plan is quoted before work starts."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "Do I own the website and code?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Yes. You own the finished website, its content and the source code. Everything is handed over at launch, and we explain how it is set up so you are never locked in."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "Can you work with my existing tools?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Usually, yes. We can connect your site to tools you already use, such as payment gateways, email services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "Will my site work on mobile and load fast?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Yes. Every site is built mobile-first and checked on common phones, tablets and desktop browsers, with light pages that load quickly."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "Can you redesign my existing website?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Yes. We can refresh the design, speed and structure of your current site, keep the content and pages that work, and move you to a cleaner, faster and easier-to-update build."
+                }
+              },
+              {
+                "@@type": "Question",
+                "name": "Do you offer support after launch?",
+                "acceptedAnswer": {
+                  "@@type": "Answer",
+                  "text": "Yes. After launch you can run the site yourself or keep us on for updates, fixes and improvements, so your website keeps working as your business grows."
+                }
+              }
+            ]
           }
-        ]
-      }
-            </script>
-    </section>
+      </script>
+  </section>
+
+  <!-- ========== CONTACT (details + quick message form) ========== -->
+  <section class="ct section" id="get-in-touch" aria-labelledby="ct-title">
+    <div class="container page-pad">
+      <div class="ct__grid">
+
+        <div class="ct__info">
+          <h2 class="ct__title" id="ct-title" data-aos="fade-up">Get in <em>touch</em><br>with us</h2>
+          <p class="ct__lead" data-aos="fade-up" data-aos-delay="80">Have a project in mind, a question about pricing or
+            an existing website you want to improve? Send a message and you will hear back from me directly, usually
+            within one business day.</p>
+
+          <dl class="ct__details" data-aos="fade-up" data-aos-delay="140">
+            <div>
+              <dt>Email</dt>
+              <dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+910000000000">+91 00000 00000</a></dd>
+              <dd class="ct__hours">Available Monday to Friday, 10 AM &ndash; 7 PM IST</dd>
+            </div>
+          </dl>
+
+          <a href="https://wa.me/+919173307640" class="ct__btn magnetic" data-aos="fade-up" data-aos-delay="200"
+            target="_blank" rel="noopener">
+            Chat on WhatsApp <span class="ct__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
+        </div>
+
+        <div class="ct__card" data-aos="fade-up" data-aos-delay="120">
+          <form id="homeContactForm" novalidate data-endpoint="" data-email="hello@example.com">
+            <div class="ct__row">
+              <div class="ct__field">
+                <label for="ctFirst">First name</label>
+                <input type="text" id="ctFirst" name="first_name" placeholder="Enter your first name" required
+                  minlength="2" autocomplete="given-name">
+                <small class="ct__error" data-for="ctFirst"></small>
+              </div>
+              <div class="ct__field">
+                <label for="ctLast">Last name</label>
+                <input type="text" id="ctLast" name="last_name" placeholder="Enter your last name"
+                  autocomplete="family-name">
+              </div>
+            </div>
+            <div class="ct__field">
+              <label for="ctEmail">Email</label>
+              <input type="email" id="ctEmail" name="email" placeholder="Enter your email address" required
+                autocomplete="email">
+              <small class="ct__error" data-for="ctEmail"></small>
+            </div>
+            <fieldset class="ct__field ct__services">
+              <legend>Services you are interested in <small>(select one or more)</small></legend>
+              <div class="ct__chips">
+                <label class="ct__chip"><input type="checkbox" name="service" value="Web Development"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>Web Development</span></label>
+                <label class="ct__chip"><input type="checkbox" name="service" value="Web Design"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>Web Design</span></label>
+                <label class="ct__chip"><input type="checkbox" name="service" value="CRM Development"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>CRM Development</span></label>
+                <label class="ct__chip"><input type="checkbox" name="service" value="SEO Marketing"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>SEO Marketing</span></label>
+                <label class="ct__chip"><input type="checkbox" name="service" value="Social Media Marketing"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>Social Media Marketing</span></label>
+                <label class="ct__chip"><input type="checkbox" name="service" value="Full Stack Web Development"><span><i
+                      class="bi bi-check2" aria-hidden="true"></i>Full Stack Web Development</span></label>
+              </div>
+            </fieldset>
+            <div class="ct__field">
+              <label for="ctMsg">How can we help you?</label>
+              <textarea id="ctMsg" name="message" rows="5" placeholder="Tell me a little about your project" required
+                minlength="10" maxlength="1000"></textarea>
+              <small class="ct__error" data-for="ctMsg"></small>
+            </div>
+
+            <!-- Spam trap: real visitors leave this empty -->
+            <input type="text" name="website" class="ct__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="ct__foot">
+              <p class="ct__status" role="status" aria-live="polite"></p>
+              <button type="submit" class="ct__btn ct__btn--submit">
+                <span class="ct__btn-label">Send message</span>
+                <span class="ct__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
 
 @endsection

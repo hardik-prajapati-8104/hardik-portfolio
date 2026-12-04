@@ -18,7 +18,8 @@
 html { scroll-padding-top: 100px; }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  /* font-family: "Inter", system-ui, sans-serif; */
+  font-family: "Montserrat", sans-serif;
   background: #fff;
   color: var(--ink);
   min-height: 100vh;
