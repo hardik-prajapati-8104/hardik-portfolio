@@ -17,6 +17,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/work', 'frontend.work')->name('work');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:6,1')->name('contact.send');
 Route::get('/process', [ProcessController::class, 'index'])->name('process');
 Route::get('/services', [ServicesController::class, 'index'])->name('services');
 Route::get('/faq', [FaqController::class, 'index'])->name('faq');

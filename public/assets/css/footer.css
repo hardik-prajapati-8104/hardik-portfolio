@@ -83,7 +83,7 @@
 /* ---------- White panel ---------- */
 .sf-panel {
   position: relative; z-index: 1;
-  margin-top: calc(var(--overlap) * -1);
+  margin-top: calc(var(--overlap) * -1);              /* CTA card overlaps the top of the white panel */
   padding: calc(var(--overlap) + clamp(44px, 5vw, 68px)) clamp(22px, 5vw, 72px) 0;
   background: #fff; border-radius: 28px;
   box-shadow: 0 1px 0 rgba(23, 23, 28, .02), 0 24px 50px -34px rgba(60, 50, 160, .35);

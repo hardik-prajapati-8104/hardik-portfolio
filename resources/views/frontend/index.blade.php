@@ -593,8 +593,7 @@
             </div>
             <h3 class="bl__post-title"><a href="{{ url('blog/technical-seo-basics') }}">Technical SEO Basics Every Small
                 Business Website Needs in 2026</a></h3>
-            <a href="{{ url('blog/technical-seo-basics') }}" class="bl__more">Continue Reading <i
-                class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ url('blog/technical-seo-basics') }}" class="bl__more"><svg class="bl__more-arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bl__more-text">Continue Reading</span></a>
           </article>
 
           <article class="bl__post" data-aos="fade-up" data-aos-delay="160">
@@ -604,8 +603,7 @@
             </div>
             <h3 class="bl__post-title"><a href="{{ url('blog/website-redesign-checklist') }}">Website Redesign Checklist:
                 12 Things to Review Before You Launch</a></h3>
-            <a href="{{ url('blog/website-redesign-checklist') }}" class="bl__more">Continue Reading <i
-                class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            <a href="{{ url('blog/website-redesign-checklist') }}" class="bl__more"><svg class="bl__more-arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bl__more-text">Continue Reading</span></a>
           </article>
         </div>
       </div>
@@ -618,7 +616,7 @@
   </section>
 
   <!-- ========== FAQ ========== -->
-  <section class="qa section" id="faq" aria-labelledby="qa-title">
+  <section class="qa section" id="faq" aria-labelledby="qa-title" style="background: #f6f5fd">
     <div class="container page-pad">
       <div class="qa__head">
         <h2 class="qa__title" id="qa-title" data-aos="fade-up">Frequently Asked <em>Questions</em></h2>

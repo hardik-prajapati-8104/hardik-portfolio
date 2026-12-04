@@ -11,6 +11,15 @@
   const panels = [...root.querySelectorAll('.faq-panel')];
   const keys = tabs.map(t => t.dataset.tab);
 
+  /* ---------- AOS: cards in a freshly opened tab fade up again, one after another ---------- */
+  function replayCards(panel) {
+    if (!panel || reduceMotion) return;
+    const cards = [...panel.querySelectorAll('.faq-item[data-aos]')];
+    cards.forEach(el => el.classList.remove('aos-animate'));
+    void panel.offsetWidth;                                  // flush so the transition restarts
+    requestAnimationFrame(() => cards.forEach(el => el.classList.add('aos-animate')));
+  }
+
   /* ---------- Tabs ---------- */
   function moveThumb(instant) {
     const active = tabs.find(t => t.classList.contains('is-active'));
@@ -32,6 +41,7 @@
       t.tabIndex = on ? 0 : -1;
     });
     panels.forEach(p => { p.hidden = p.id !== 'panel-' + key; });
+    replayCards(document.getElementById('panel-' + key));
     moveThumb(opts.instant);
 
     const tab = tabs[keys.indexOf(key)];

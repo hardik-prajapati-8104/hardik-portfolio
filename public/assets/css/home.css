@@ -1679,9 +1679,9 @@ main {
 }
 
 /* ========== FAQ (two columns of clean cards, site colours) ========== */
-#faq {
+/* #faq {
   background: #f6f5fd;
-}
+} */
 
 .qa__head {
   display: flex;
@@ -4599,29 +4599,78 @@ legend {
   color: var(--brand);
 }
 
+/* "Continue Reading" link: outlined circle with a long arrow; on hover the circle stretches into a pill
+   around the arrow + text (same idea as the About Us button on hyperlinkinfosystem.com) */
 .bl__more {
+  --ring: 42px;
+  --ring-color: #171717;
+  position: relative;
+  isolation: isolate;
   margin-top: auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 2px;
-  color: #4a3dc9;
+  height: var(--ring);
+  /* right padding is reserved for the pill, so nothing around the link moves on hover */
+  padding: 0 34px 0 76px;
+  color: #171717;
   font-size: 15px;
   font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition: color .3s, gap .4s var(--ease);
-}
-
-.bl__more i {
-  font-size: 14px;
+  line-height: 1;
   text-decoration: none;
+  white-space: nowrap;
+  transition: color .35s ease;
 }
 
-.bl__more:hover {
-  color: #171717;
-  gap: 12px;
+/* the circle -> pill outline */
+.bl__more::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: var(--ring);
+  height: var(--ring);
+  box-sizing: border-box;
+  border: 1.5px solid var(--ring-color);
+  border-radius: 999px;
+  transition: width .6s var(--ease), border-color .35s ease;
+}
+
+.bl__more-arrow {
+  position: absolute;
+  left: calc(var(--ring) / 2);
+  top: 50%;
+  width: 38px;
+  height: 12px;
+  margin-top: -6px;
+  overflow: visible;
+  transition: transform .6s var(--ease), color .35s ease;
+}
+
+.bl__more-text {
+  display: block;
+  transition: transform .6s var(--ease);
+}
+
+.bl__more:hover,
+.bl__more:focus-visible {
+  --ring-color: #4a3dc9;
+  color: #4a3dc9;
+}
+
+.bl__more:hover::before,
+.bl__more:focus-visible::before {
+  width: 100%;
+}
+
+.bl__more:hover .bl__more-arrow,
+.bl__more:focus-visible .bl__more-arrow {
+  transform: translateX(8px);
+}
+
+.bl__more:hover .bl__more-text,
+.bl__more:focus-visible .bl__more-text {
+  transform: translateX(6px);
 }
 
 .bl__more:focus-visible,
@@ -4776,7 +4825,10 @@ legend {
 @media (prefers-reduced-motion: reduce) {
 
   .bl__feature,
-  .bl__more {
+  .bl__more,
+  .bl__more::before,
+  .bl__more-arrow,
+  .bl__more-text {
     transition: none;
   }
 
@@ -4784,6 +4836,7 @@ legend {
     transform: none;
   }
 }
+
 
 /* ========== About Us (skills | portrait | intro + social links) ========== */
 .ab {
