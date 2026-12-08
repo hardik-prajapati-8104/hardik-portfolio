@@ -22,6 +22,7 @@
                 <li><a class="site-nav__link" href="{{ url('services') }}">Services</a></li>
                 <li><a class="site-nav__link" href="{{ url('process') }}">Process</a></li>
                 <li><a class="site-nav__link" href="{{ url('faq') }}">FAQ</a></li>
+                <li><a class="site-nav__link" href="{{ url('resume') }}">Resume</a></li>
                 <li><a class="site-nav__link" href="{{ url('about') }}">Who are we?</a></li>
                 <li><a class="site-nav__link" href="{{ url('contact') }}">Contact</a></li>
               </ul>

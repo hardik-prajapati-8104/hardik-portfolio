@@ -615,182 +615,8 @@
     </div>
   </section>
 
-  <!-- ========== FAQ ========== -->
-  <section class="qa section" id="faq" aria-labelledby="qa-title" style="background: #f6f5fd">
-    <div class="container page-pad">
-      <div class="qa__head">
-        <h2 class="qa__title" id="qa-title" data-aos="fade-up">Frequently Asked <em>Questions</em></h2>
-        <a href="{{ url('contact') }}" class="how__cta magnetic" data-aos="fade-up" data-aos-delay="100">Still have a
-          question?
-          <span class="how__cta-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
-      </div>
-
-      <div class="qa__cols">
-        <div class="qa__col">
-          <div class="qa__item is-open" data-aos="fade-up">
-            <h3 class="qa__q"><button type="button" id="qa1-btn" aria-expanded="true" aria-controls="qa1"><span>What do
-                  you build?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa1" role="region" aria-labelledby="qa1-btn">
-              <div>
-                <p>We design and develop <strong>custom websites and web apps</strong> for growing businesses: business
-                  sites, landing pages, online stores, dashboards and admin panels, built with Laravel and modern
-                  front-end tools.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="70">
-            <h3 class="qa__q"><button type="button" id="qa2-btn" aria-expanded="false" aria-controls="qa2"><span>How long
-                  does a website take?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa2" role="region" aria-labelledby="qa2-btn">
-              <div>
-                <p>Most business websites take <strong>about 2 to 4 weeks</strong> from kickoff to launch, depending on
-                  the number of pages and features. Larger web apps are scoped and planned separately.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="140">
-            <h3 class="qa__q"><button type="button" id="qa3-btn" aria-expanded="false" aria-controls="qa3"><span>How is
-                  pricing decided?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa3" role="region" aria-labelledby="qa3-btn">
-              <div>
-                <p>After a short discovery call we agree on the pages, features and timeline, then send a
-                  <strong>fixed-price quote</strong>. There are no surprise invoices, and anything outside the plan is
-                  quoted before work starts.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="210">
-            <h3 class="qa__q"><button type="button" id="qa4-btn" aria-expanded="false" aria-controls="qa4"><span>Do I own
-                  the website and code?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa4" role="region" aria-labelledby="qa4-btn">
-              <div>
-                <p>Yes. You own the finished website, its content and the source code. Everything is handed over at
-                  launch, and we explain how it is set up so <strong>you are never locked in</strong>.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="qa__col">
-          <div class="qa__item" data-aos="fade-up">
-            <h3 class="qa__q"><button type="button" id="qa5-btn" aria-expanded="false" aria-controls="qa5"><span>Can you
-                  work with my existing tools?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa5" role="region" aria-labelledby="qa5-btn">
-              <div>
-                <p>Usually, yes. We can connect your site to tools you already use, such as payment gateways, email
-                  services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="70">
-            <h3 class="qa__q"><button type="button" id="qa6-btn" aria-expanded="false" aria-controls="qa6"><span>Will my
-                  site work on mobile and load fast?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button>
-            </h3>
-            <div class="qa__a" id="qa6" role="region" aria-labelledby="qa6-btn">
-              <div>
-                <p>Yes. Every site is built <strong>mobile-first</strong> and checked on common phones, tablets and
-                  desktop browsers, with light pages that load quickly.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="140">
-            <h3 class="qa__q"><button type="button" id="qa7-btn" aria-expanded="false" aria-controls="qa7"><span>Can you
-                  redesign my existing website?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa7" role="region" aria-labelledby="qa7-btn">
-              <div>
-                <p>Yes. We can refresh the design, speed and structure of your current site, keep the content and pages
-                  that work, and move you to a cleaner, faster and easier-to-update build.</p>
-              </div>
-            </div>
-          </div>
-          <div class="qa__item" data-aos="fade-up" data-aos-delay="210">
-            <h3 class="qa__q"><button type="button" id="qa8-btn" aria-expanded="false" aria-controls="qa8"><span>Do you
-                  offer support after launch?</span><i class="bi bi-chevron-down" aria-hidden="true"></i></button></h3>
-            <div class="qa__a" id="qa8" role="region" aria-labelledby="qa8-btn">
-              <div>
-                <p>Yes. After launch you can run the site yourself or keep us on for <strong>updates, fixes and
-                    improvements</strong>, so your website keeps working as your business grows.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <script type="application/ld+json">
-          {
-            "@@context": "https://schema.org",
-            "@@type": "FAQPage",
-            "mainEntity": [
-              {
-                "@@type": "Question",
-                "name": "What do you build?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "We design and develop custom websites and web apps for growing businesses: business sites, landing pages, online stores, dashboards and admin panels, built with Laravel and modern front-end tools."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "How long does a website take?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Most business websites take about 2 to 4 weeks from kickoff to launch, depending on the number of pages and features. Larger web apps are scoped and planned separately."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "How is pricing decided?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "After a short discovery call we agree on the pages, features and timeline, then send a fixed-price quote. There are no surprise invoices, and anything outside the plan is quoted before work starts."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "Do I own the website and code?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Yes. You own the finished website, its content and the source code. Everything is handed over at launch, and we explain how it is set up so you are never locked in."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "Can you work with my existing tools?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Usually, yes. We can connect your site to tools you already use, such as payment gateways, email services, CRMs, WhatsApp or booking systems, as long as they offer an API or an integration."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "Will my site work on mobile and load fast?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Yes. Every site is built mobile-first and checked on common phones, tablets and desktop browsers, with light pages that load quickly."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "Can you redesign my existing website?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Yes. We can refresh the design, speed and structure of your current site, keep the content and pages that work, and move you to a cleaner, faster and easier-to-update build."
-                }
-              },
-              {
-                "@@type": "Question",
-                "name": "Do you offer support after launch?",
-                "acceptedAnswer": {
-                  "@@type": "Answer",
-                  "text": "Yes. After launch you can run the site yourself or keep us on for updates, fixes and improvements, so your website keeps working as your business grows."
-                }
-              }
-            ]
-          }
-      </script>
-  </section>
-
   <!-- ========== CONTACT (details + quick message form) ========== -->
-  <section class="ct section" id="get-in-touch" aria-labelledby="ct-title">
+  <section class="ct section" id="get-in-touch" aria-labelledby="ct-title" style="background: aliceblue;">
     <div class="container page-pad">
       <div class="ct__grid">
 
@@ -817,7 +643,7 @@
             Chat on WhatsApp <span class="ct__btn-icon" aria-hidden="true"><i class="bi bi-arrow-right"></i></span></a>
         </div>
 
-        <div class="ct__card" data-aos="fade-up" data-aos-delay="120">
+        <div class="ct__card" data-aos="fade-up" data-aos-delay="120" style="background: #fff;">
           <form id="homeContactForm" novalidate data-endpoint="" data-email="hello@example.com">
             <div class="ct__row">
               <div class="ct__field">
@@ -878,6 +704,8 @@
       </div>
     </div>
   </section>
+
+  @include('frontend.elements.faq-section')
 
 
 @endsection

@@ -7,6 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Merienda:wght@300..900&display=swap" rel="stylesheet">
@@ -25,6 +26,7 @@
   <link href="{{ url('public/assets/css/work.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/experience.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/services.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/services-list.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
   @hasSection('needs_phone')

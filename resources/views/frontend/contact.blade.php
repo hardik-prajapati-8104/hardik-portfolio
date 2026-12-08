@@ -162,9 +162,6 @@
               <div class="cx-field cx-check">
                 <label><input type="checkbox" name="consent" value="1" required><span>I consent to the processing of my personal data so you can reply to my enquiry. <b aria-hidden="true">*</b></span></label>
               </div>
-              <div class="cx-field cx-check">
-                <label><input type="checkbox" name="nda" value="1"><span>I would like to sign a Non-Disclosure Agreement (NDA) before sharing details.</span></label>
-              </div>
 
               <p class="cx-status" role="status" aria-live="polite"></p>
 
@@ -195,6 +192,8 @@
       <iframe class="map" title="Our location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
         src="https://www.google.com/maps?q=Ahmedabad,Gujarat&output=embed"></iframe>
     </section>
+
+    @include('frontend.elements.faq-section')
 
 {{-- contact-page.js is already loaded once by the layout (header.blade.php), after intl-tel-input.
      Do not push it again here: a second copy would build a second phone widget and send the form twice. --}}
