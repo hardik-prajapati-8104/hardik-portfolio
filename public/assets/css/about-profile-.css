@@ -1,0 +1,186 @@
+/* =====================================================================
+   ABOUT HERO  (frontend/about.blade.php)  - all classes prefixed "ab"
+   Layout: left = title / lead / stats (dark band) and "The Journey So Far" (white);
+   right = profile card that starts inside the dark band and runs down into the white area.
+   Change --ab-band to make the dark band taller or shorter.
+   ===================================================================== */
+.ab {
+  --ab-band: 500px;
+  --ab-dark: #07070b;
+  --ab-violet: var(--brand, #6153e6);
+  position: relative; isolation: isolate;
+  margin-top: calc(var(--nav-space) * -1);                       /* band runs up behind the floating nav */
+  padding: calc(var(--nav-space) + 56px) 0 96px;
+  background: linear-gradient(to bottom, var(--ab-dark) 0, var(--ab-dark) var(--ab-band), #fff var(--ab-band));
+  font-family: "Poppins", system-ui, sans-serif;
+}
+.ab::before {                                                    /* soft violet glow in the dark band */
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; width: 68%; height: var(--ab-band); pointer-events: none;
+  background: radial-gradient(60% 70% at 78% 18%, rgba(97, 83, 230, .30), rgba(97, 83, 230, 0) 70%);
+}
+.ab__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 450px); gap: 80px; align-items: start; }
+
+/* ---------- left: dark intro ---------- */
+.ab__intro {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 28px; color: #fff;
+  min-height: calc(var(--ab-band) - var(--nav-space) - 56px);
+  padding-bottom: 44px;
+}
+.ab__title { margin: 0 0 22px; color: #fff; font: 400 clamp(46px, 5vw, 68px)/1.05 "Merienda", cursive; }
+.ab__title span { font-style: italic; letter-spacing: -.01em; }
+.ab__lead { max-width: 500px; margin: 0; color: rgba(255, 255, 255, .84); font-size: 16px; line-height: 1.75; }
+
+.ab__stats { display: flex; flex-wrap: wrap; align-items: center; max-width: 500px; margin: 0; padding: 22px 0 0; list-style: none; border-top: 1px solid rgba(255, 255, 255, .14); }
+.ab__stats li { position: relative; padding-right: 26px; margin-right: 26px; }
+.ab__stats li + li::before { content: ""; position: absolute; left: -29px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: rgba(255, 255, 255, .35); }
+.ab__stats li:last-child { padding-right: 0; margin-right: 0; }
+.ab__stats b { display: block; font: 600 20px/1.2 "Poppins", sans-serif; color: #fff; }
+.ab__stats span { display: block; margin-top: 2px; font-size: 1rem; color: rgba(255, 255, 255, .55); }
+
+/* ---------- left: journey (white area) ---------- */
+.ab__journey { padding-top: 52px; }
+.ab__h2 { margin: 0 0 28px; font: 400 clamp(24px, 2.2vw, 30px)/1.2 "Merienda", cursive; font-style: italic; color: #111; }
+
+.ab-steps { margin: 0; padding: 0; list-style: none; }
+.ab-step { position: relative; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 16px; padding-bottom: 26px; }
+.ab-step:last-child { padding-bottom: 0; }
+.ab-step::before {                                               /* connecting line, draws down when it scrolls in */
+  content: ""; position: absolute; left: 12px; top: 30px; bottom: 4px; width: 2px; border-radius: 2px;
+  background: repeating-linear-gradient(to bottom, #d6d3f5 0 4px, transparent 4px 8px);
+  transform: scaleY(0); transform-origin: top; transition: transform .9s cubic-bezier(.65, .05, 0, 1) .35s;
+}
+.ab-step:nth-child(2)::before { background: var(--ab-violet); }
+.ab-step:last-child::before { display: none; }
+.ab-step.aos-animate::before { transform: scaleY(1); }
+
+.ab-step__dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ecebfb; color: #4a3fd0; font: 600 11px/1 "Poppins", sans-serif; }
+.ab-step.is-now .ab-step__dot { background: var(--ab-violet); color: #fff; box-shadow: 0 0 0 5px rgba(97, 83, 230, .16); }
+.ab-step__year { display: inline-block; padding: 3px 11px; border-radius: 20px; background: #ecebfb; color: #4a3fd0; font: 600 1rem/1.3 "Poppins", sans-serif; letter-spacing: .03em; }
+.ab-step.is-now .ab-step__year { background: var(--ab-violet); color: #fff; text-transform: uppercase; letter-spacing: .06em; }
+.ab-step h3 { margin: 10px 0 5px; font: 600 1.2rem/1.3 "Poppins", sans-serif; letter-spacing: .05em;  color: #1c1d22; }
+.ab-step p { margin: 0; font-size: 1rem; line-height: 1.65; color: #5d5e68; }
+
+.ab-social { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 34px; }
+.ab-social__label { font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8a8a95; }
+.ab-social__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ab-social__list a { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #e3e1f1; border-radius: 50%; background: #fff; color: #22232a; font-size: 15px; text-decoration: none; transition: background-color .3s, color .3s, border-color .3s, transform .4s cubic-bezier(.65, .05, 0, 1); }
+.ab-social__list a:hover, .ab-social__list a:focus-visible { background: var(--ab-violet); border-color: var(--ab-violet); color: #fff; transform: translateY(-3px); }
+.ab-social__list a:focus-visible { outline: 3px solid #b9b2f5; outline-offset: 2px; }
+
+/* ---------- right: profile card ---------- */
+.ab-card { padding: 30px; border-radius: 22px; background: #fff; box-shadow: 0 40px 90px rgba(12, 10, 40, .30), 0 6px 20px rgba(12, 10, 40, .08); }
+.ab-card__photo { margin: 0 0 26px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: #eceef6; }
+.ab-card__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 1.2s cubic-bezier(.65, .05, 0, 1); }
+.ab-card:hover .ab-card__photo img { transform: scale(1.05); }
+.ab-card__name { margin: 0; font: 600 25px/1.25 "Poppins", sans-serif; letter-spacing: -.01em; color: #17171c; }
+.ab-card__role { margin: 4px 0 18px; font-size: 13.5px; color: #5d5e68; }
+.ab-card__bio { margin: 0 0 20px; font: 400 1rem/1.65 "Inter", "Poppins", sans-serif; color: #2b2b35; }
+
+.ab-card__checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 12.5px; color: #22232a; }
+.ab-card__checks li { display: flex; align-items: center; gap: 9px; font-size: 1rem;  }
+.ab-card__checks i { font-size: 15px; color: #17171c; transition: transform .4s cubic-bezier(.65, .05, 0, 1), color .3s; }
+.ab-card__checks li:hover i { color: var(--ab-violet); transform: scale(1.25); }
+
+.ab-card__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.ab-card__tags li { padding: 6px 13px; border: 1px solid #e6e5ee; border-radius: 20px; background: #f6f6fa; font-size: 12px; color: #34343d; transition: background-color .3s, border-color .3s, color .3s, transform .4s cubic-bezier(.65, .05, 0, 1); }
+.ab-card__tags li:hover { background: var(--ab-violet); border-color: var(--ab-violet); color: #fff; transform: translateY(-2px); }
+
+.ab-card__cta { display: inline-flex; align-items: center; gap: 14px; color: #17171c; text-decoration: none; }
+.ab-card__arrow { flex: none; width: 50px; height: 26px; overflow: visible; }
+.ab-card__arrow path { transition: transform .5s cubic-bezier(.65, .05, 0, 1); }
+.ab-card__cta b { display: block; font: 600 14px/1.3 "Poppins", sans-serif; transition: color .3s; }
+.ab-card__cta small { display: block; font-size: 12px; color: #7a7a86; }
+.ab-card__cta:hover b, .ab-card__cta:focus-visible b { color: var(--ab-violet); }
+.ab-card__cta:hover .ab-card__arrow, .ab-card__cta:focus-visible .ab-card__arrow { color: var(--ab-violet); }
+.ab-card__cta:hover .ab-card__arrow path, .ab-card__cta:focus-visible .ab-card__arrow path { transform: translateX(6px); }
+.ab-card__cta:focus-visible { outline: 3px solid #b9b2f5; outline-offset: 4px; border-radius: 8px; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1199.98px) {
+  .ab__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 44px; }
+}
+@media (max-width: 991.98px) {
+  .ab { background: #fff; padding: 0 0 72px; }
+  .ab::before { display: none; }
+  .ab__grid { display: flex; flex-direction: column; gap: 0; }
+  .ab__left { display: contents; }
+  .ab__intro { order: 1; }
+  .ab-card { order: 2; }
+  .ab__journey { order: 3; }
+  /* dark band becomes its own full-width block; the card overlaps its bottom edge */
+  .ab__intro {
+    min-height: 0; gap: 30px; margin-inline: calc(var(--side) * -1); padding: calc(var(--nav-space) + 40px) var(--side) 110px;
+    background: var(--ab-dark) radial-gradient(70% 60% at 85% 10%, rgba(97, 83, 230, .32), rgba(97, 83, 230, 0) 70%);
+  }
+  .ab__lead, .ab__stats { max-width: 640px; }
+  .ab-card { align-self: center; width: 100%; max-width: 560px; margin: -64px 0 0; position: relative; }
+  .ab__journey { align-self: center; width: 100%; max-width: 560px; padding-top: 48px; }
+}
+@media (max-width: 575.98px) {
+  .ab__intro { padding-bottom: 96px; }
+  .ab__title { font-size: 44px; }
+  .ab__lead { font-size: 15px; }
+  .ab__stats li { padding-right: 18px; margin-right: 18px; }
+  .ab__stats li + li::before { left: -21px; }
+  .ab-card { margin-top: -56px; padding: 22px; border-radius: 20px; }
+  .ab-card__photo { margin-bottom: 20px; }
+  .ab-card__name { font-size: 22px; }
+  .ab-card__checks { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-step::before { transition: none; transform: none; }
+  .ab-card__photo img, .ab-card__arrow path, .ab-card__tags li, .ab-social__list a, .ab-card__checks i { transition: none; }
+}
+
+
+/* =====================================================================
+   ABOUT CARD BUTTON  ("Let's Work Together")
+   Same design and hover as the Contact page Submit button:
+   outlined circle + long arrow + label; on hover the circle stretches
+   into a pill outline, the arrow and label slide right and turn violet.
+   Load this AFTER about-profile.css. It only restyles .ab-card__cta,
+   so your own text / markup changes stay as they are.
+   ===================================================================== */
+.ab-card .ab-card__cta {
+  --ring: 40px;
+  --ring-color: #171717;
+  position: relative; isolation: isolate;
+  display: inline-flex; align-items: center;
+  height: var(--ring); gap: 0;
+  padding: 0 38px 0 calc(var(--ring) + 36px);            /* right space is reserved for the pill, so nothing jumps on hover */
+  color: #171717; text-decoration: none; white-space: nowrap; cursor: pointer;
+  font: 500 16px/1 "Inter", system-ui, sans-serif;
+  transition: color .35s ease;
+}
+/* circle -> pill outline */
+.ab-card .ab-card__cta::before {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 0;
+  width: var(--ring); height: var(--ring); box-sizing: border-box;
+  border: 1.5px solid var(--ring-color); border-radius: 999px;
+  transition: width .6s var(--ease, cubic-bezier(.65, .05, 0, 1)), border-color .35s ease, box-shadow .35s ease;
+}
+/* long arrow: the icon's own circle is hidden, the ring above replaces it */
+.ab-card .ab-card__arrow {
+  position: absolute; left: 7px; top: 50%; width: 50px; height: 26px; margin-top: -13px; overflow: visible; color: inherit;
+  transition: transform .6s var(--ease, cubic-bezier(.65, .05, 0, 1));
+}
+.ab-card .ab-card__arrow circle { display: none; }
+.ab-card .ab-card__arrow path { transition: none; transform: none; }
+/* label */
+.ab-card .ab-card__cta > span { display: block; transition: transform .6s var(--ease, cubic-bezier(.65, .05, 0, 1)); }
+.ab-card .ab-card__cta b { display: block; font: inherit; color: inherit; transition: none; }
+.ab-card .ab-card__cta small { display: none; }
+
+/* hover / keyboard focus */
+.ab-card .ab-card__cta:hover, .ab-card .ab-card__cta:focus-visible { --ring-color: #6153e6; color: #6153e6; }
+.ab-card .ab-card__cta:hover::before, .ab-card .ab-card__cta:focus-visible::before { width: 100%; }
+.ab-card .ab-card__cta:hover .ab-card__arrow, .ab-card .ab-card__cta:focus-visible .ab-card__arrow { transform: translateX(8px); }
+.ab-card .ab-card__cta:hover > span, .ab-card .ab-card__cta:focus-visible > span { transform: translateX(6px); }
+.ab-card .ab-card__cta:hover b, .ab-card .ab-card__cta:focus-visible b { color: inherit; }
+.ab-card .ab-card__cta:hover .ab-card__arrow path, .ab-card .ab-card__cta:focus-visible .ab-card__arrow path { transform: none; }
+.ab-card .ab-card__cta:focus-visible { outline: 0; border-radius: 999px; }
+.ab-card .ab-card__cta:focus-visible::before { box-shadow: 0 0 0 4px rgba(97, 83, 230, .22); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ab-card .ab-card__cta::before, .ab-card .ab-card__arrow, .ab-card .ab-card__cta > span { transition: none; }
+}

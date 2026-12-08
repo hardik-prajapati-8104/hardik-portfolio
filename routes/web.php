@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\HomeController;
@@ -23,3 +24,4 @@ Route::get('/process', [ProcessController::class, 'index'])->name('process');
 Route::get('/services', [ServicesController::class, 'index'])->name('services');
 Route::get('/faq', [FaqController::class, 'index'])->name('faq');
 Route::get('/resume', [ResumeController::class, 'index'])->name('resume');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');

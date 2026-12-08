@@ -2,7 +2,7 @@
 
 @section('content')
 
-  <section class="ah" aria-labelledby="aboutHeroTitle">
+  {{-- <section class="ah" aria-labelledby="aboutHeroTitle">
     <div class="ah__stage">
       <div class="ah__left">
         <div class="ah__copy">
@@ -31,47 +31,116 @@
       <span class="ah__shape ah__shape--b" aria-hidden="true"></span>
       <span class="ah__shape ah__shape--c" aria-hidden="true"></span>
     </div>
-  </section>
+  </section> --}}
 
-  <!-- ========== ABOUT US: heading on top, text left, photo right ========== -->
-  <section class="au" id="about-us" aria-labelledby="aboutUsTitle">
-    <div class="container-fluid page-pad">
-      <header class="au__head">
-        <h2 class="au__title" id="aboutUsTitle" data-aos="fade-up">About us</h2>
-        <p class="au__sub" data-aos="fade-up" data-aos-delay="100">
-          As a web development freelancer I am committed to building custom web solutions<br class="d-none d-md-inline">
-          that drive business success.
-        </p>
-      </header>
+      <!-- ========== ABOUT HERO: dark band + profile card that overlaps into the white area ========== -->
+  <section class="ab" id="about-hero" aria-labelledby="aboutHeroTitle">
+    <div class="container page-pad position-relative">
+      <div class="ab__grid">
 
-      {{-- To show the photo on the left instead, add the class "flex-lg-row-reverse" to the row below --}}
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
-          <p class="au__text">
-            At my web development service I specialize in creating custom web solutions that help
-            businesses achieve their online goals. With experience across design, development and
-            e-commerce, I work closely with every client to build websites, web applications and online
-            stores that meet their unique needs and deliver real results.
-          </p>
-          <p class="au__text">
-            My mission is to provide my clients with the tools they need to succeed in the online
-            marketplace. I stay up to date with the latest web technologies and trends so that I can
-            always deliver the highest quality work. I believe every business deserves a website that
-            reflects its personality and communicates its message clearly to the target audience.
-          </p>
-          <a class="au__btn" href="{{ url('contact') }}">Get in touch <i class="bi bi-arrow-right"
-              aria-hidden="true"></i></a>
+        <!-- left column -->
+        <div class="ab__left">
+          <div class="ab__intro">
+            <div>
+              <h1 class="ab__title" id="aboutHeroTitle" data-aos="fade-up"><span>About Us</span></h1>
+              <p class="ab__lead" data-aos="fade-up" data-aos-delay="80">
+                I design and build fast, high-performance websites and web apps that help businesses grow and succeed.
+                From business websites to custom Laravel applications, I turn ambitious ideas into reliable, scalable products.
+              </p>
+            </div>
+
+            <ul class="ab__stats" data-aos="fade-up" data-aos-delay="160">
+              <li><b>4+</b><span>Projects Built</span></li>
+              <li><b>2025</b><span>BE - IT Graduate</span></li>
+              <li><b>1 Day</b><span>Reply Time</span></li>
+            </ul>
+          </div>
+
+          <div class="ab__journey">
+            <h2 class="ab__h2" data-aos="fade-up">The Journey So Far</h2>
+
+            <ol class="ab-steps">
+              <li class="ab-step" data-aos="fade-up" data-aos-delay="80">
+                <span class="ab-step__dot">1</span>
+                <div>
+                  <span class="ab-step__year">Sal Engineering and Technical Institute | 2021 – 2025</span>
+                  <h3>Bachelor of Technology (B.Tech) – Information Technology</h3>
+                  <p>Completed my Bachelor's degree in Information Technology, developing a strong foundation in software development, programming, database management, and modern web technologies.</p>
+                </div>
+              </li>
+              <li class="ab-step" data-aos="fade-up" data-aos-delay="160">
+                <span class="ab-step__dot">2</span>
+                <div>
+                  <span class="ab-step__year">Laravel Web Developer – Internship</span>
+                  <h3>Devotion Technology | 7-Month Internship | 2025</h3>
+                  <p>Gained hands-on industry experience developing dynamic web applications using Laravel, PHP, MySQL, and modern front-end technologies. Worked on real-world projects, database integration, and responsive web solutions.</p>
+                </div>
+              </li>
+              <li class="ab-step is-now" data-aos="fade-up" data-aos-delay="240">
+                <span class="ab-step__dot">3</span>
+                <div>
+                  <span class="ab-step__year">Laravel Web Developer</span>
+                  <h3>Devotion Technology | Present</h3>
+                  <p>Currently developing and maintaining scalable web applications, business websites, and custom management systems. Focused on writing clean code, building responsive interfaces, optimizing application performance, and delivering reliable digital solutions.</p>
+                </div>
+              </li>
+            </ol>
+
+          </div>
         </div>
 
-        <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
-          <figure class="au__photo">
-            {{-- Replace public/assets/img/about-us.webp to change this photo --}}
-            <img
-              src="{{ url('public/assets/img/about-us.webp') }}?v={{ @filemtime(public_path('assets/img/about-us.webp')) }}"
-              alt="Hardik Prajapati, freelance web developer" width="1000" height="1094" loading="lazy">
-            <figcaption><b>Hardik Prajapati</b><small>Freelance Web Developer</small></figcaption>
-          </figure>
+        <!-- right column: profile card + social icons -->
+        <div class="ab__right">
+          <aside class="ab-card" data-aos="fade-up" data-aos-delay="100" aria-label="Profile">
+            <figure class="ab-card__photo">
+              {{-- Replace public/assets/img/about-us.webp to change this photo --}}
+              <img src="{{ url('public/assets/img/about-us.webp') }}?v={{ @filemtime(public_path('assets/img/about-us.webp')) }}"
+                alt="Hardik Prajapati, full-stack web developer" width="1000" height="1094">
+            </figure>
+
+            <h2 class="ab-card__name">Hardik Prajapati</h2>
+            <p class="ab-card__role">Full-Stack Web Developer</p>
+            <p class="ab-card__bio">
+              I believe websites should be as fast as they are beautiful. I build custom websites and web apps with
+              Laravel, PHP, MySQL and modern front-end tools, from business sites and tourism portals to real estate
+              listings and admin panels.
+            </p>
+
+            <ul class="ab-card__checks">
+              <li><i class="bi bi-check2" aria-hidden="true"></i> Clean, Fast Code</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i> Responsive Design</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i> Scalable Laravel Builds</li>
+              <li><i class="bi bi-check2" aria-hidden="true"></i> Ongoing Support</li>
+            </ul>
+
+            <ul class="ab-card__tags" aria-label="Skills">
+              <li>Laravel</li><li>PHP</li><li>MySQL</li><li>Bootstrap 5</li><li>JavaScript</li><li>HTML5 &amp; CSS3</li>
+            </ul>
+
+            <a class="ab-card__cta" href="{{ url('work') }}">
+              <svg class="ab-card__arrow" viewBox="0 0 50 26" aria-hidden="true" focusable="false"><circle cx="13" cy="13" r="12" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M13 13h34M42 8l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Let's Work Together</span>
+            </a>
+
+          
+
+          </aside>
+
+          <!-- social icons under the profile card -->
+          <div class="ab-social">
+            <span class="ab-social__label" data-aos="fade-up" data-aos-delay="200">Follow me</span>
+            <ul class="ab-social__list" aria-label="Social links">
+              {{-- Replace each # with your real profile link (add target="_blank" rel="noopener" if you like) --}}
+              <li data-aos="zoom-in" data-aos-delay="250"><a class="is-linkedin" href="#" aria-label="LinkedIn" title="LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a></li>
+              <li data-aos="zoom-in" data-aos-delay="300"><a class="is-github" href="#" aria-label="GitHub" title="GitHub"><i class="bi bi-github" aria-hidden="true"></i></a></li>
+              <li data-aos="zoom-in" data-aos-delay="350"><a class="is-instagram" href="#" aria-label="Instagram" title="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+              <li data-aos="zoom-in" data-aos-delay="400"><a class="is-facebook" href="#" aria-label="Facebook" title="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+              <li data-aos="zoom-in" data-aos-delay="450"><a class="is-x" href="#" aria-label="X" title="X"><i class="bi bi-twitter-x" aria-hidden="true"></i></a></li>
+              <li data-aos="zoom-in" data-aos-delay="500"><a class="is-youtube" href="#" aria-label="YouTube" title="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+            </ul>
+          </div>
         </div>
+
       </div>
     </div>
   </section>

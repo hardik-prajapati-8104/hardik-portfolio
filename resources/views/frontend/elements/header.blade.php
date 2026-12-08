@@ -29,6 +29,9 @@
   <link href="{{ url('public/assets/css/services-list.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/about-profile.css') }}" rel="stylesheet">
+  <link href="{{ url('public/assets/css/blog.css') }}" rel="stylesheet">
+
   @hasSection('needs_phone')
     <link href="{{ url('public/assets/files/intl-tel-input/css/intlTelInput.min.css') }}" rel="stylesheet">
   @endif 
@@ -54,6 +57,7 @@
     <script src="{{ url('public/assets/js/contact.js') }}"></script>
     <script src="{{ url('public/assets/js/process.js') }}"></script>
     <script src="{{ url('public/assets/js/hero.js') }}"></script>
+    <script src="{{ url('public/assets/js/blog.js') }}"></script>
     <script src="{{ url('public/assets/js/typing.js') }}"></script>
     @hasSection('needs_phone')
       <script src="{{ url('public/assets/files/intl-tel-input/js/intlTelInputWithUtils.min.js') }}"></script>
