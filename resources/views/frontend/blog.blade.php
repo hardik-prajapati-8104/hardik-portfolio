@@ -5,7 +5,7 @@
 
   <!-- ========== BLOG HERO: dark band, title, category filters ========== -->
   <section class="bl-hero" aria-labelledby="blogTitle">
-    <div class="container page-pad">
+    <div class="container">
       <div class="bl-hero__inner">
         <p class="bl-hero__tag" data-aos="fade-down"><i class="bi bi-journal-richtext" aria-hidden="true"></i> Insights
           &amp; Articles</p>
@@ -14,6 +14,21 @@
           Practical tips on Laravel, web design, performance and SEO, written to help you build faster,
           better and more profitable websites.
         </p>
+
+        <!-- Search bar: works together with the topic chips and the pagination (public/assets/js/blog.js) -->
+        <form class="bl-search" id="blSearch" role="search" action="{{ url('blog') }}" method="get" novalidate
+          data-aos="fade-up" data-aos-delay="190">
+          <label class="visually-hidden" for="blSearchInput">Search articles</label>
+          <i class="bi bi-search bl-search__icon" aria-hidden="true"></i>
+          <input class="bl-search__input" id="blSearchInput" name="q" type="search" placeholder="Search articles, e.g. Laravel, SEO&hellip;"
+            autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80">
+          <button class="bl-search__clear" id="blSearchClear" type="button" aria-label="Clear search" hidden><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+          <span class="bl-search__count" id="blCount" hidden></span>
+          <button class="bl-search__btn" type="submit" aria-label="Search">
+            <i class="bi bi-search" aria-hidden="true"></i><span class="bl-search__btn-text">Search</span>
+          </button>
+        </form>
+        <p class="visually-hidden" id="blStatus" role="status" aria-live="polite"></p>
 
         <div class="bl-filters" role="group" aria-label="Filter articles by topic" data-aos="fade-up"
           data-aos-delay="220">
@@ -30,7 +45,7 @@
 
   <!-- ========== BLOG CARDS: image overlaps the top of each card ========== -->
   <section class="bl-list" aria-label="Latest articles">
-    <div class="container page-pad">
+    <div class="container">
       <div class="bl-grid" id="blGrid">
 
         <div class="bl-item" data-cat="performance" data-aos="fade-up" data-aos-delay="0">
@@ -146,14 +161,16 @@
             </span>
           </article>
         </div>
+
+        
       </div>
 
-      <p class="bl-empty" id="blEmpty" hidden>No articles in this topic yet. Please check back soon.</p>
-
-      <!-- Pagination: built by blog.js (6 articles per page). Stays hidden when everything fits on one page. -->
-      <nav class="bl-pager" id="blPager" aria-label="Blog pagination" hidden>
-        <ul class="pagination bl-pagination" id="blPagination"></ul>
+      <!-- Pagination (6 blogs per page) - built by public/assets/js/blog.js -->
+      <nav class="bl-pager" id="blPager" aria-label="Blog pagination">
+        <ul class="pagination bl-pagination"></ul>
       </nav>
+
+      <p class="bl-empty" id="blEmpty" hidden>No articles in this topic yet. Please check back soon.</p>
     </div>
   </section>
 

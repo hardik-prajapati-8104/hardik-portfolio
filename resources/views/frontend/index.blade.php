@@ -550,7 +550,7 @@
          Sample posts: replace the titles, dates, categories and links with your own.
          The post and "View More Blogs" links point to url('blog/...') - change them once your blog page exists. -->
   <section class="bl section" id="blogs" aria-labelledby="bl-title">
-    <div class="container page-pad">
+    <div class="container">
       <div class="bl__head">
         <h2 class="bl__title" id="bl-title" data-aos="fade-up">Our <em>Blogs</em></h2>
         <p class="bl__lead" data-aos="fade-up" data-aos-delay="100">Practical notes on building fast, clear and

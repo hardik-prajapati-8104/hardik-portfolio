@@ -2,6 +2,8 @@
 
 @section('content')
 
+  <link  rel="stylesheet" href="{{ url('public/assets/css/about-profile.css') }}">
+  
   {{-- <section class="ah" aria-labelledby="aboutHeroTitle">
     <div class="ah__stage">
       <div class="ah__left">

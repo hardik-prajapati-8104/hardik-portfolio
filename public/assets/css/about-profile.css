@@ -17,18 +17,6 @@
   font-family: "Poppins", system-ui, sans-serif;
 }
 
-.ab::before {
-  /* soft violet glow in the dark band */
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  width: 68%;
-  height: var(--ab-band);
-  pointer-events: none;
-  background: radial-gradient(60% 70% at 78% 18%, rgba(97, 83, 230, .30), rgba(97, 83, 230, 0) 70%);
-}
 
 .ab__grid {
   display: grid;

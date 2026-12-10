@@ -2,8 +2,29 @@
 
 namespace App\Providers;
 
+use App\Models\Configuration;
+use App\Models\Contact;
+use App\Models\Faq;
+use App\Models\Menu;
+use App\Models\User;
+use App\Policies\ConfigurationPolicy;
+use App\Policies\ContactPolicy;
+use App\Policies\FaqPolicy;
+use App\Policies\MenuPolicy;
+use App\Policies\PermissionPolicy;
+use App\Policies\RolePolicy;
+use App\Policies\UserPolicy;
+use App\Services\MenuService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -13,6 +34,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->app->singleton(MenuService::class);
     }
 
     /**
@@ -21,6 +43,37 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        Paginator::useBootstrapFive();
         Schema::defaultStringLength(191);
+
+        // Super Admin passes every *permission* check (abilities such as "contacts.view").
+        // Policy abilities ("update", "delete" ...) contain no dot so object-level business
+        // rules (e.g. the Super Admin role is immutable) still run for everybody.
+        Gate::before(function (User $user, string $ability) {
+            return str_contains($ability, '.') && $user->isSuperAdmin() ? true : null;
+        });
+
+        Gate::policy(Configuration::class, ConfigurationPolicy::class);
+        Gate::policy(Contact::class, ContactPolicy::class);
+        Gate::policy(Menu::class, MenuPolicy::class);
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(Faq::class, FaqPolicy::class);
+        Gate::policy(Role::class, RolePolicy::class);
+        Gate::policy(Permission::class, PermissionPolicy::class);
+
+        RateLimiter::for('contact-form', fn (Request $r) => Limit::perMinute(5)->by($r->ip()));
+
+        // Everything the admin layout needs, fetched once per request.
+        View::composer('layouts.admin', function ($view) {
+            $user = auth()->user();
+            if (! $user) {
+                return;
+            }
+            $view->with([
+                'sidebarMenu' => app(MenuService::class)->forUser($user),
+                'unreadNotifications' => $user->unreadNotifications()->latest()->limit(5)->get(),
+                'unreadCount' => $user->unreadNotifications()->count(),
+            ]);
+        });
     }
 }

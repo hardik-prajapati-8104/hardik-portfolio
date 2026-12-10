@@ -29,7 +29,6 @@
   <link href="{{ url('public/assets/css/services-list.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
-  <link href="{{ url('public/assets/css/about-profile.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/blog.css') }}" rel="stylesheet">
 
   @hasSection('needs_phone')
