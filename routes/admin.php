@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactDetailController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PermissionController;
@@ -70,6 +71,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     // Configuration (key / value site settings)
     Route::get('configurations/export', [ConfigurationController::class, 'export'])->name('configurations.export');
     Route::resource('configurations', ConfigurationController::class)->except(['show'])->whereNumber('configuration');
+
+    // Blogs
+    Route::post('blogs/upload-image', [BlogController::class, 'uploadImage'])->name('blogs.upload-image');
+    Route::resource('blogs', BlogController::class)->except(['show'])->whereNumber('blog');
 
     // FAQs
     Route::resource('faqs', FaqController::class)->except(['show'])->whereNumber('faq');

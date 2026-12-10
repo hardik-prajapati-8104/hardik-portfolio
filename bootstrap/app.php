@@ -19,6 +19,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'active' => EnsureAdminIsActive::class,
         ]);
+
+        // Guests hitting an admin page are sent to the admin sign-in form...
+        $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
+
+        // ...and an already signed-in admin who opens /admin/login (or forgot/reset password)
+        // goes to the admin panel instead of the public home page ("/").
+        $middleware->redirectUsersTo(fn (Request $request) => $request->user()?->can('dashboard.view')
+            ? route('admin.dashboard')
+            : route('admin.profile.show'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

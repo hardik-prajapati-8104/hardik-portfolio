@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\Blog;
 use App\Models\Configuration;
 use App\Models\Contact;
 use App\Models\Faq;
 use App\Models\Menu;
 use App\Models\User;
+use App\Policies\BlogPolicy;
 use App\Policies\ConfigurationPolicy;
 use App\Policies\ContactPolicy;
 use App\Policies\FaqPolicy;
@@ -58,6 +60,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Menu::class, MenuPolicy::class);
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Faq::class, FaqPolicy::class);
+        Gate::policy(Blog::class, BlogPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);
         Gate::policy(Permission::class, PermissionPolicy::class);
 

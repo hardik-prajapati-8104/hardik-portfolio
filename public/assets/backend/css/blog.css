@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Blog create / edit form — Dropify + CKEditor themed to the admin
+   (dark mode aware). Scoped to .blog-form so no other admin page is touched.
+   ========================================================================== */
+
+.blog-form .blog-cover { max-width: 860px; margin: 0 auto 1.5rem; }
+
+/* ---------- section cards (Blog Content / Blog Meta data / Description / LD JSON) ---------- */
+.blog-form .bf-card { border: 1px solid var(--border); border-radius: 14px; background: var(--bs-body-bg); height: 100%; }
+.blog-form .bf-card > .bf-head { padding: .9rem 1.25rem; border-bottom: 1px solid var(--border); }
+.blog-form .bf-card > .bf-head h6 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.blog-form .bf-card > .bf-body { padding: 1.1rem 1.25rem 1.3rem; }
+
+/* ---------- Dropify ---------- */
+.blog-form .dropify-wrapper {
+    height: 240px;
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    background: var(--bs-tertiary-bg, #f8f9fa);
+    color: var(--bs-secondary-color, #6c757d);
+    font-family: inherit;
+    transition: border-color .15s, background .15s;
+}
+.blog-form .dropify-wrapper:hover { border-color: var(--primary); background-image: none; animation: none; }
+.blog-form .dropify-wrapper.has-error { border-color: #D6342C; }
+.blog-form .dropify-wrapper .dropify-message span.file-icon { font-size: 3.2rem; color: var(--bs-secondary-color, #9aa0a6); }
+.blog-form .dropify-wrapper .dropify-message p { margin: .4rem 0 0; font-size: 1rem; font-weight: 500; }
+.blog-form .dropify-wrapper .dropify-preview { background: var(--bs-body-bg); border-radius: 12px; }
+.blog-form .dropify-wrapper .dropify-preview .dropify-infos-message { font-size: .8rem; }
+.blog-form .dropify-wrapper .dropify-clear { border-radius: 8px; font-family: inherit; font-size: .75rem; }
+.blog-form .dropify-wrapper .dropify-errors-container ul { margin: 0; }
+.blog-form .dropify-wrapper .dropify-errors-container li { font-family: inherit; }
+.blog-form .cover-hint { text-align: center; margin-top: .5rem; font-size: .78rem; color: var(--bs-secondary-color, #6c757d); }
+
+/* ---------- CKEditor 5 ---------- */
+.blog-form .ck.ck-editor { width: 100%; }
+.blog-form .ck.ck-editor__main > .ck-editor__editable { min-height: 320px; border-radius: 0 0 10px 10px; padding: 0 1.1rem; }
+.blog-form .ck.ck-toolbar { border-radius: 10px 10px 0 0; flex-wrap: wrap; }
+.blog-form .ck-content h2 { font-size: 1.5rem; margin: 1.2rem 0 .6rem; }
+.blog-form .ck-content h3 { font-size: 1.25rem; margin: 1rem 0 .5rem; }
+.blog-form .ck-content h4 { font-size: 1.1rem; }
+.blog-form .ck-content blockquote { border-left: 4px solid var(--primary); padding-left: 1rem; font-style: italic; }
+.blog-form .ck-content img { max-width: 100%; height: auto; }
+.blog-form .is-invalid ~ .ck-editor .ck-editor__editable,
+.blog-form .ck-editor.is-invalid .ck-editor__editable { border-color: #D6342C; }
+.blog-form textarea#f_description + .invalid-feedback { display: block; }
+
+[data-bs-theme="dark"] .blog-form .dropify-wrapper { background: rgba(255, 255, 255, .03); }
+[data-bs-theme="dark"] .blog-form .dropify-wrapper .dropify-preview { background: #1d1d20; }
+[data-bs-theme="dark"] .blog-form .ck {
+    --ck-color-base-foreground: #232326;
+    --ck-color-base-background: #1a1a1d;
+    --ck-color-base-border: #3a3a40;
+    --ck-color-text: #e8e8ea;
+    --ck-color-toolbar-background: #232326;
+    --ck-color-toolbar-border: #3a3a40;
+    --ck-color-button-default-hover-background: #2f2f34;
+    --ck-color-button-default-active-background: #2f2f34;
+    --ck-color-button-on-background: #34343a;
+    --ck-color-button-on-hover-background: #3a3a40;
+    --ck-color-button-on-color: #fff;
+    --ck-color-dropdown-panel-background: #232326;
+    --ck-color-dropdown-panel-border: #3a3a40;
+    --ck-color-list-background: #232326;
+    --ck-color-list-button-hover-background: #2f2f34;
+    --ck-color-input-background: #1a1a1d;
+    --ck-color-input-border: #3a3a40;
+    --ck-color-input-text: #e8e8ea;
+    --ck-color-panel-background: #232326;
+    --ck-color-panel-border: #3a3a40;
+    --ck-color-focus-border: #8a8a93;
+    --ck-color-shadow-drop: rgba(0, 0, 0, .4);
+}
+
+/* ---------- history table ---------- */
+.blog-thumb { width: 56px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--bs-tertiary-bg, #f1f1f1); display: block; }
+.blog-thumb.empty { display: grid; place-items: center; color: var(--bs-secondary-color, #9aa0a6); font-size: 1.1rem; }
+
+@media (max-width: 767.98px) {
+    .blog-form .dropify-wrapper { height: 190px; }
+}

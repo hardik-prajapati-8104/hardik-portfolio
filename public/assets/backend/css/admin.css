@@ -228,7 +228,7 @@ a.mp-title:hover { color: var(--primary); }
 .icon-btn { width: 38px; height: 38px; border-radius: 50%; display: inline-grid; place-items: center; color: var(--text); background: transparent; border: 0; font-size: 1.1rem; position: relative; transition: all .2s var(--ease); }
 .icon-btn:hover { background: var(--band); color: var(--primary); }
 .icon-btn .dot-badge { position: absolute; top: 7px; right: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--card); }
-.tn-user { height: 100%; display: flex; align-items: center; gap: .7rem; padding: 0 1.3rem; margin-right: calc(var(--gutter) * -1); background: var(--band); border: 0; color: var(--muted); font-size: .76rem; cursor: pointer; }
+.tn-user { height: 100%; display: flex; align-items: center; gap: .7rem; padding: 0 1.3rem; margin-right: calc(var(--gutter) * -1); background: var(--band); border: 0; color: var(--muted); font-size: 1rem; cursor: pointer; }
 .tn-user .tn-name { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tn-user:hover { color: var(--text); }
 .avatar { border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--hover); }
@@ -257,11 +257,11 @@ a.mp-title:hover { color: var(--primary); }
 .page-content { flex: 1; transition: opacity .18s var(--ease); }
 .page-content.is-loading { opacity: .55; pointer-events: none; }
 .page-band { background: var(--band); padding: .95rem var(--gutter); min-height: 66px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; }
-.pb-kicker { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; color: var(--text); line-height: 1.2; }
+.pb-kicker { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.2rem; color: var(--text); line-height: 1.2; }
 a.pb-kicker:hover { color: var(--primary); }
 .pb-title { font-size: 1.3rem; font-weight: 500; margin: .1rem 0 0; color: var(--text); line-height: 1.25; }
 .pb-crumbs { margin-top: .1rem; }
-.breadcrumb { margin: 0; font-size: .74rem; --bs-breadcrumb-divider: '»'; --bs-breadcrumb-divider-color: var(--muted); }
+.breadcrumb { margin: 0; font-size: 1rem; --bs-breadcrumb-divider: '»'; --bs-breadcrumb-divider-color: var(--muted); }
 .breadcrumb-item a { color: var(--primary); }
 .breadcrumb-item.active { color: var(--muted); }
 .pb-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
