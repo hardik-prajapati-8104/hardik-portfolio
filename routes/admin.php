@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -107,4 +108,27 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     // Activity logs
     Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
     Route::delete('activity-logs', [ActivityLogController::class, 'purge'])->name('activity-logs.purge');
+});
+
+
+Route::get('/clear', function () {
+    try {
+        Artisan::call('cache:clear');
+        Artisan::call('config:clear');
+        Artisan::call('view:clear');
+        return 'Cache cleared successfully!';
+        } catch (\Exception $e) {
+            return '❌ Clear Failed: ' . $e->getMessage();
+    }
+});
+
+Route::get('/run-migrations', function () {
+    try {
+        // Triggers the php artisan migrate command
+        Artisan::call('migrate', ['--force' => true]);
+
+        return 'Migrations executed successfully: ' . Artisan::output();
+    } catch (\Exception $e) {
+        return 'Error executing migrations: ' . $e->getMessage();
+    }
 });
