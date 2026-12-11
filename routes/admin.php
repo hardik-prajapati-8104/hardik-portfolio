@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SearchController;
+use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -79,6 +80,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
 
     // FAQs
     Route::resource('faqs', FaqController::class)->except(['show'])->whereNumber('faq');
+
+    // SEO Management
+    Route::resource('seo', SeoController::class)->parameters(['seo' => 'seoPage'])->except(['show'])->whereNumber('seoPage');
+
 
     // Profile
     Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');

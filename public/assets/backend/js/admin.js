@@ -747,6 +747,7 @@
         if ($('#monthlyChart')) { wants.push(['dashboard', ['lib/chart.umd.min.js', 'js/pages/dashboard.js']]); }
         if ($('[data-sortable]')) { wants.push(['menus', ['lib/Sortable.min.js', 'js/pages/menus.js']]); }
         if ($('[data-blog-form]')) { wants.push(['blog', ['lib/jquery.min.js', 'lib/dropify/js/dropify.min.js', 'lib/ckeditor/ckeditor.js', 'js/pages/blog.js']]); }
+        if ($('[data-seo-form]')) { wants.push(['seo', ['lib/codemirror/codemirror.bundle.min.js', 'js/pages/seo.js']]); }
         wants.forEach(function (w) {
             w[1].reduce(function (p, f) { return p.then(function () { return loadScript(ASSET_BASE + f); }); }, Promise.resolve())
                 .then(function () { if (pages[w[0]]) { pages[w[0]].mount(); } })

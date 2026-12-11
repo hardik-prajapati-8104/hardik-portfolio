@@ -1,0 +1,19 @@
+{{-- SEO tags for the current page, managed in Admin → SEO Management. Expects $seo from SeoManager::forRequest(). --}}
+@php($seo = $seo ?? [])
+<title>{{ $seo['title'] ?? 'Hardik Prajapati | Websites made simple' }}</title>
+@if(!empty($seo['description']))<meta name="description" content="{{ $seo['description'] }}">@endif
+@if(!empty($seo['keywords']))<meta name="keywords" content="{{ $seo['keywords'] }}">@endif
+@if(!empty($seo['robots']))<meta name="robots" content="{{ $seo['robots'] }}">@endif
+@if(!empty($seo['author']))<meta name="author" content="{{ $seo['author'] }}">@endif
+@if(!empty($seo['publisher']))<meta name="publisher" content="{{ $seo['publisher'] }}">@endif
+@if(!empty($seo['language']))<meta http-equiv="content-language" content="{{ $seo['language'] }}">@endif
+@if(!empty($seo['copyright']))<meta name="copyright" content="{{ $seo['copyright'] }}">@endif
+@if(!empty($seo['canonical']))<link rel="canonical" href="{{ $seo['canonical'] }}">@endif
+@foreach(($seo['hreflang'] ?? []) as $h)
+<link rel="alternate" hreflang="{{ $h['lang'] }}" href="{{ $h['url'] }}">
+@endforeach
+@foreach(($seo['custom'] ?? []) as $m)
+<meta {{ $m['type'] }}="{{ $m['key'] }}" content="{{ $m['content'] }}">
+@endforeach
+@if(!empty($seo['breadcrumb']))<script type="application/ld+json">{!! $seo['breadcrumb'] !!}</script>@endif
+@if(!empty($seo['scripts'])){!! $seo['scripts'] !!}@endif

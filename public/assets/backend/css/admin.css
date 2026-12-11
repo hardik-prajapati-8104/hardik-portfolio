@@ -593,7 +593,7 @@ th.tk-sort { padding-right: 1.7rem !important; }
 .sc-bottom { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
 .stat-card .stat-icon { width: 50px; height: 50px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 1.2rem; box-shadow: none; }
 .stat-card .stat-value { font-size: 1.75rem; font-weight: 500; color: #fff; line-height: 1; }
-.stat-card .stat-label { color: rgba(255, 255, 255, .95); font-size: .76rem; margin: 0; }
+.stat-card .stat-label { color: rgba(255, 255, 255, .95); font-size: 1rem; margin: 0; }
 .sc-chip { font-size: .64rem; background: rgba(255, 255, 255, .92); color: #2B2F2D; padding: .12rem .4rem; border-radius: 2px; font-weight: 500; white-space: nowrap; }
 .sc-chip .bi { font-size: .6rem; }
 .stat-card:hover { transform: translateY(-2px); }

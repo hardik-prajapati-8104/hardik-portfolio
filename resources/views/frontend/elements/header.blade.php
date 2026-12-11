@@ -1,9 +1,10 @@
-<!doctype html>
-<html lang="en">
+@php($seo = app(\App\Services\SeoManager::class)->forRequest(request()))<!doctype html>
+
+<html lang="{{ $seo['language'] ?? 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hardik Prajapati | Websites made simple</title>
+  @include('frontend.elements.seo')
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
