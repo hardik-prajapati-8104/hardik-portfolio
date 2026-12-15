@@ -4,17 +4,14 @@
 
     <!-- ========== OUR SERVICES (6 gradient-outlined cards: text, icon + title, arrow button) ========== -->
     <section class="sl" id="our-services" aria-labelledby="ourServicesTitle">
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="{{ url('public/assets/css/services-list.css') }}?v={{ @filemtime(public_path('assets/css/services-list.css')) }}">
+
       <div class="container-fluid page-pad">
         <header class="sl__head">
           <h2 class="sl__title" id="ourServicesTitle" data-aos="fade-up">Our <span>Services</span></h2>
           <p class="sl__sub" data-aos="fade-up" data-aos-delay="80">Gain a competitive edge with custom development services for businesses with a unique approach.</p>
         </header>
         <div class="row sl__grid">
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="0">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-code-slash sl-card__icon" style="--c: #2f7de1" aria-hidden="true"></i>
@@ -25,7 +22,7 @@
             </div>
           </article>
         </div>
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="110">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="110">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-palette sl-card__icon" style="--c: #ee5a3c" aria-hidden="true"></i>
@@ -36,7 +33,7 @@
             </div>
           </article>
         </div>
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="220">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="220">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-people sl-card__icon" style="--c: #7a4fe0" aria-hidden="true"></i>
@@ -47,7 +44,7 @@
             </div>
           </article>
         </div>
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="0">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="0">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-layers sl-card__icon" style="--c: #12a58a" aria-hidden="true"></i>
@@ -58,7 +55,7 @@
             </div>
           </article>
         </div>
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="110">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="110">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-megaphone sl-card__icon" style="--c: #d6409f" aria-hidden="true"></i>
@@ -69,7 +66,7 @@
             </div>
           </article>
         </div>
-        <div class="col-md-6 col-xl-4" data-aos="fade-up" data-aos-delay="220">
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="220">
           <article class="sl-card">
             <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
               <div class="sl-card__title"><i class="bi bi-graph-up-arrow sl-card__icon" style="--c: #2e9b4f" aria-hidden="true"></i>
@@ -80,8 +77,65 @@
             </div>
           </article>
         </div>
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="0">
+          <article class="sl-card">
+            <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
+              <div class="sl-card__title"><i class="bi bi-cart3 sl-card__icon" style="--c: #e8890c" aria-hidden="true"></i>
+              <h3>E-commerce Development</h3></div>
+            <p>Online stores that are simple to manage and easy to buy from. I set up product catalogues, carts, secure checkout, payment gateways, order emails and an admin panel, all tuned for speed on mobile so more visitors turn into paying customers.</p>
+            <div class="sl-card__foot">
+              <a class="sl-card__go" href="{{ url('contact') }}#message" aria-label="Discuss E-commerce Development"><svg class="sl-card__arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sl-card__label">Learn more</span></a>
+            </div>
+          </article>
         </div>
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="110">
+          <article class="sl-card">
+            <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
+              <div class="sl-card__title"><i class="bi bi-plug sl-card__icon" style="--c: #0891b2" aria-hidden="true"></i>
+              <h3>API &amp; Third-Party Integration</h3></div>
+            <p>Connect your website with the tools your business already uses. I build and consume REST APIs, and integrate payment gateways, WhatsApp and email services, CRMs, maps and booking systems so your data flows without copy and paste.</p>
+            <div class="sl-card__foot">
+              <a class="sl-card__go" href="{{ url('contact') }}#message" aria-label="Discuss API &amp; Third-Party Integration"><svg class="sl-card__arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sl-card__label">Learn more</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="220">
+          <article class="sl-card">
+            <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
+              <div class="sl-card__title"><i class="bi bi-speedometer2 sl-card__icon" style="--c: #dc2626" aria-hidden="true"></i>
+              <h3>Performance Optimization</h3></div>
+            <p>Make a slow website fast. I audit load time and Core Web Vitals, then fix heavy images, slow queries, caching and render-blocking scripts, so your pages open quickly for visitors and rank better in search.</p>
+            <div class="sl-card__foot">
+              <a class="sl-card__go" href="{{ url('contact') }}#message" aria-label="Discuss Performance Optimization"><svg class="sl-card__arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sl-card__label">Learn more</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4 sl__item" data-sl-item data-aos="fade-up" data-aos-delay="0">
+          <article class="sl-card">
+            <a class="sl-card__cover" href="{{ url('contact') }}#message" tabindex="-1" aria-hidden="true"></a>
+              <div class="sl-card__title"><i class="bi bi-tools sl-card__icon" style="--c: #475569" aria-hidden="true"></i>
+              <h3>Maintenance &amp; Support</h3></div>
+            <p>Ongoing care for your website after launch. I handle updates, backups, security checks, bug fixes and small content or feature changes, with quick replies so your site stays online, secure and up to date.</p>
+            <div class="sl-card__foot">
+              <a class="sl-card__go" href="{{ url('contact') }}#message" aria-label="Discuss Maintenance &amp; Support"><svg class="sl-card__arrow" viewBox="0 0 38 12" aria-hidden="true" focusable="false"><path d="M0 6h36M31 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sl-card__label">Learn more</span></a>
+            </div>
+          </article>
+        </div>
+        </div>
+
+        <!-- Pagination: 6 services per page, switches without reloading (public/assets/js/services-list.js) -->
+        <nav class="sl-pager" id="slPager" aria-label="Services pagination">
+          <p class="sl-pager__info" id="slInfo" aria-live="polite"></p>
+          <ul class="pagination sl-pagination"></ul>
+        </nav>
       </div>
     </section>
+
+    @include('frontend.elements.faq-section')
+
+
+    @push('scripts')
+      <script src="{{ url('public/assets/js/services-list.js') }}?v={{ @filemtime(public_path('assets/js/services-list.js')) }}"></script>
+    @endpush
 
 @endsection

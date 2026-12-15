@@ -1,0 +1,225 @@
+/* ========== Our Services (gradient-outlined cards) — loaded only from services.blade.php ========== */
+.sl {
+  position: relative;
+  padding: clamp(56px, 6vw, 90px) 0 clamp(64px, 7vw, 100px);
+  background: #fff;
+  font-family: "Poppins", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.sl__head {
+  max-width: 1340px;
+  margin: 0 auto clamp(26px, 3vw, 40px);
+  padding-inline: 16px;
+}
+
+.sl__title {
+  margin: 0 0 10px;
+  font: 500 clamp(30px, 3vw, 44px)/1.2 "Poppins", sans-serif;
+  letter-spacing: -.01em;
+  color: #17171c;
+}
+
+.sl__title span {
+  background: linear-gradient(90deg, #3a2fd0, #7b5cf0 55%, #d94fa8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sl__sub {
+  margin: 0;
+  font: 400 clamp(14.5px, 1.1vw, 16.5px)/1.6 "Poppins", sans-serif;
+  color: #3d3d46;
+}
+
+.sl__grid {
+  --bs-gutter-x: 32px;
+  --bs-gutter-y: 32px;
+  max-width: 1340px;
+  margin-inline: auto;
+}
+
+.sl-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 20px 18px;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #f1c9d8, #e3dcf7 55%, #d5e3f7) border-box;
+  transition: transform .55s var(--ease, cubic-bezier(.22, 1, .36, 1)), box-shadow .55s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.sl-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(110, 80, 200, .14);
+}
+
+.sl-card:hover {
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #e9a3c0, #a995ee 55%, #86b4ec) border-box;
+}
+
+.sl-card p {
+  margin: 0 0 28px;
+  font: 400 15.5px/1.55 "Poppins", sans-serif;
+  color: #33333b;
+}
+
+.sl-card__foot {
+  display: flex;
+  align-items: flex-start;
+  margin-top: auto;
+}
+
+.sl-card__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+.sl-card__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f4f2ff;
+  background: color-mix(in srgb, var(--c, #6153e6) 11%, #fff);
+  font-size: 25px;
+  line-height: 1;
+  color: var(--c, #6153e6);
+  transition: transform .6s var(--ease, ease), background-color .4s;
+}
+
+.sl-card:hover .sl-card__icon {
+  transform: rotate(-8deg) scale(1.08);
+  background: color-mix(in srgb, var(--c, #6153e6) 18%, #fff);
+}
+
+.sl-card h3 {
+  margin: 0;
+  font: 500 clamp(18px, 1.5vw, 22px)/1.3 "Poppins", sans-serif;
+  color: #17171c;
+}
+
+/* whole card is clickable */
+.sl-card__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+/* button: outlined circle + long arrow + label; on hover the circle stretches into a pill
+   (same behaviour as the Submit button on the Contact page) */
+.sl-card__go {
+  --ring: 40px;
+  --ring-color: #17171c;
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  height: var(--ring);
+  padding: 0 34px 0 calc(var(--ring) + 28px);
+  /* right space is reserved for the pill, so nothing moves on hover */
+  color: #17171c;
+  text-decoration: none;
+  font: 500 15px/1 "Poppins", sans-serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .35s ease;
+}
+
+.sl-card__go::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  width: var(--ring);
+  height: var(--ring);
+  box-sizing: border-box;
+  border: 1.5px solid var(--ring-color);
+  border-radius: 999px;
+  transition: width .6s var(--ease, cubic-bezier(.22, 1, .36, 1)), border-color .35s ease, box-shadow .35s ease;
+}
+
+.sl-card__arrow {
+  position: absolute;
+  left: calc(var(--ring) / 2);
+  top: 50%;
+  width: 38px;
+  height: 12px;
+  margin-top: -6px;
+  overflow: visible;
+  transition: transform .6s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.sl-card__label {
+  display: block;
+  transition: transform .6s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+
+.sl-card:hover .sl-card__go,
+.sl-card__go:hover,
+.sl-card__go:focus-visible {
+  --ring-color: #6153e6;
+  color: #6153e6;
+}
+
+.sl-card:hover .sl-card__go::before,
+.sl-card__go:hover::before,
+.sl-card__go:focus-visible::before {
+  width: 100%;
+}
+
+.sl-card:hover .sl-card__arrow,
+.sl-card__go:focus-visible .sl-card__arrow {
+  transform: translateX(8px);
+}
+
+.sl-card:hover .sl-card__label,
+.sl-card__go:focus-visible .sl-card__label {
+  transform: translateX(6px);
+}
+
+.sl-card__go:focus-visible {
+  outline: 0;
+}
+
+.sl-card__go:focus-visible::before {
+  box-shadow: 0 0 0 4px rgba(97, 83, 230, .22);
+}
+
+@media (max-width: 1199px) {
+  .sl__grid {
+    --bs-gutter-y: 26px;
+  }
+}
+
+@media (max-width: 575px) {
+  .sl-card {
+    padding: 20px 18px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sl-card,
+  .sl-card__go,
+  .sl-card__go::before,
+  .sl-card__arrow,
+  .sl-card__label,
+  .sl-card__icon {
+    transition: none;
+  }
+
+  .sl-card:hover {
+    transform: none;
+  }
+}

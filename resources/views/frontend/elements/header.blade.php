@@ -31,6 +31,7 @@
   <link href="{{ url('public/assets/css/footer.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/faq.css') }}" rel="stylesheet">
   <link href="{{ url('public/assets/css/blog.css') }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url('public/assets/css/services-list.css') }}">
 
   @hasSection('needs_phone')
     <link href="{{ url('public/assets/files/intl-tel-input/css/intlTelInput.min.css') }}" rel="stylesheet">

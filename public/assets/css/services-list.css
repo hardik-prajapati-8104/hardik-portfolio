@@ -223,3 +223,66 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   SERVICES PAGINATION (Bootstrap .pagination, restyled like the Blog pager)
+   ===================================================================== */
+.sl__item[hidden] { display: none; }
+.sl__item.is-in { animation: slIn .6s var(--ease, cubic-bezier(.22, 1, .36, 1)) both; }
+@keyframes slIn { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+
+.sl__grid { transition: opacity .22s ease, transform .22s ease; }
+.sl__grid.is-swapping { opacity: 0; transform: translateY(10px); pointer-events: none; }
+
+.sl-pager {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  max-width: 1340px; margin: clamp(40px, 5vw, 64px) auto 0;
+}
+.sl-pager[hidden] { display: none; }
+.sl-pager__info { margin: 0; font: 400 14px/1.4 "Poppins", sans-serif; color: #6b6b76; }
+
+.sl-pagination {
+  --bs-pagination-padding-x: 0;
+  --bs-pagination-padding-y: 0;
+  --bs-pagination-font-size: 16px;
+  --bs-pagination-color: #171717;
+  --bs-pagination-bg: transparent;
+  --bs-pagination-border-width: 0;
+  --bs-pagination-border-radius: 50%;
+  --bs-pagination-hover-color: #6153e6;
+  --bs-pagination-hover-bg: transparent;
+  --bs-pagination-focus-color: #6153e6;
+  --bs-pagination-focus-bg: transparent;
+  --bs-pagination-focus-box-shadow: none;
+  --bs-pagination-active-color: #171717;
+  --bs-pagination-active-bg: transparent;
+  --bs-pagination-disabled-color: #171717;
+  --bs-pagination-disabled-bg: transparent;
+  flex-wrap: wrap; justify-content: center; align-items: center; gap: 0; margin: 0; padding: 0;
+  font-family: "Poppins", system-ui, sans-serif;
+}
+.sl-pagination .page-item { margin: 0; }
+.sl-pagination .page-link {
+  position: relative; display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  width: 40px; height: 40px; margin: 0 4px; padding: 0;
+  border: 1px solid transparent; border-radius: 50% !important; background: transparent; color: #171717;
+  font-size: 16px; font-weight: 400; line-height: 1; text-decoration: none; box-shadow: none;
+  transition: border-color .35s ease, color .35s ease, background-color .35s ease, transform .4s var(--ease, cubic-bezier(.22, 1, .36, 1));
+}
+.sl-pagination a.page-link:hover { border-color: rgba(23, 23, 23, .35); color: #6153e6; background: transparent; transform: translateY(-2px); }
+.sl-pagination .page-item.active .page-link { border-color: #6153e6; color: #6153e6; background: transparent; font-weight: 500; outline: 0; }
+.sl-pagination .page-item.disabled .page-link { width: 32px; border-color: transparent; background: transparent; color: #171717; opacity: .85; }
+.sl-pagination .sl-page-arrow svg { display: block; transition: transform .45s var(--ease, cubic-bezier(.22, 1, .36, 1)); }
+.sl-pagination .sl-page-arrow:hover { border-color: transparent; }
+.sl-pagination .sl-page-arrow:hover svg { transform: translateX(4px); }
+.sl-pagination .sl-page-arrow[aria-label="Previous page"]:hover svg { transform: translateX(-4px); }
+.sl-pagination a.page-link:focus-visible { outline: 3px solid #b9b2f5; outline-offset: 2px; box-shadow: none; }
+
+@media (max-width: 575.98px) {
+  .sl-pagination .page-link { width: 36px; height: 36px; margin: 0 1px; font-size: 15px; }
+  .sl-pagination .page-item.disabled .page-link { width: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl__grid, .sl-pagination .page-link, .sl-pagination .sl-page-arrow svg { transition: none; }
+  .sl__item.is-in { animation: none; }
+}
