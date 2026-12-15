@@ -29,6 +29,9 @@
 @foreach(app(\App\Services\LlmoManager::class)->forRequest(request()) as $llmoJson)
 <script type="application/ld+json">{!! $llmoJson !!}</script>
 @endforeach
+@foreach(app(\App\Services\SchemaManager::class)->forRequest(request()) as $schemaJson)
+<script type="application/ld+json">{!! $schemaJson !!}</script>
+@endforeach
 @php($sxo = app(\App\Services\SxoManager::class)->forRequest(request()))
 @foreach($sxo['jsonld'] as $sxoJson)
 <script type="application/ld+json">{!! $sxoJson !!}</script>

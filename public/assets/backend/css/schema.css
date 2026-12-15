@@ -1,0 +1,13 @@
+/* Schema Markup – extras on top of seo.css (scoped to .schema-form) */
+.schema-form .aeo-empty.geo-empty { display: none; padding: 1rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .88rem; }
+.schema-form .aeo-empty.geo-empty.show { display: block; }
+.schema-placement { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.schema-placement .form-check.disabled { opacity: .45; }
+.schema-code { font-size: .82rem; line-height: 1.5; tab-size: 2; white-space: pre; overflow: auto; }
+.schema-json { margin: 0; padding: 1rem; max-height: 480px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; background: #0f172a; color: #e2e8f0; font-size: .8rem; line-height: 1.55; white-space: pre; }
+.schema-messages ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .35rem; font-size: .88rem; }
+.schema-messages li i, .seo-check li.err i { color: #D6342C; }
+.schema-messages li.warn i { color: #D97706; } .schema-messages li.note i { color: #2563eb; } .schema-messages li.ok i { color: #16A34A; }
+.sxo-empty { padding: 1.2rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .9rem; }
+.schema-none { display: none; } .schema-none.show { display: block; }
+.schema-form [data-type-panel] { display: none; } .schema-form [data-type-panel].show { display: block; }

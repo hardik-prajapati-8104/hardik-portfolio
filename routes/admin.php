@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\SchemaController;
 use App\Http\Controllers\Admin\SearchController;
 use App\Http\Controllers\Admin\SxoController;
 use App\Http\Controllers\Admin\UserController;
@@ -97,6 +98,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     // SXO Management
     Route::resource('sxo', SxoController::class)->parameters(['sxo' => 'sxoPage'])->except(['show'])->whereNumber('sxoPage');
 
+    
+    // Schema Markup / Structured Data
+    Route::post('schema/preview', [SchemaController::class, 'preview'])->name('schema.preview');
+    Route::post('schema/revalidate', [SchemaController::class, 'revalidate'])->name('schema.revalidate');
+    Route::resource('schema', SchemaController::class)->parameters(['schema' => 'schemaEntry'])->except(['show'])->whereNumber('schemaEntry');
 
     // LLMO Management (single site-wide settings page)
     Route::get('llmo', [LlmoController::class, 'edit'])->name('llmo.edit');
