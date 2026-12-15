@@ -131,7 +131,7 @@
                                     </div>
                                     <textarea name="custom_jsonld" id="f_custom_jsonld" rows="10" spellcheck="false" maxlength="60000" data-custom-json
                                               class="form-control font-monospace schema-code @error('custom_jsonld') is-invalid @enderror"
-                                              placeholder='{ "@context": "https://schema.org", "@type": "Person", "name": "…" }'>{{ $v('custom_jsonld') }}</textarea>
+                                              placeholder='{ "@@context": "https://schema.org", "@type": "Person", "name": "…" }'>{{ $v('custom_jsonld') }}</textarea>
                                     @error('custom_jsonld')<div class="invalid-feedback">{{ $message }}</div>@enderror
                                     <div class="form-text">Top-level keys here override the generated ones. Never needed for normal use.</div>
                                     <input type="hidden" name="custom_only" value="0">
