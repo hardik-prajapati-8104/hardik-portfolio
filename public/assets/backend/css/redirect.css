@@ -1,0 +1,11 @@
+/* Redirect Management (scoped to the list page and .redirect-form) */
+.rd-wrap { word-break: break-all; }
+.rd-toggles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem 1.5rem; }
+@media (max-width: 767px) { .rd-toggles { grid-template-columns: 1fr; } }
+.rd-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .55rem 0; border-bottom: 1px dashed var(--border); }
+.rd-row:last-child { border-bottom: 0; }
+.rd-empty { padding: 1rem; text-align: center; color: var(--bs-secondary-color, #6c757d); font-size: .9rem; }
+.rd-result ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .4rem; font-size: .86rem; }
+.rd-result li i { margin-right: .25rem; }
+.rd-result li.err i { color: #D6342C; } .rd-result li.warn i { color: #D97706; } .rd-result li.ok i { color: #16A34A; }
+.rd-result .rd-test { margin-top: .6rem; padding: .6rem .75rem; border: 1px solid var(--border); border-radius: 10px; font-size: .84rem; word-break: break-all; }

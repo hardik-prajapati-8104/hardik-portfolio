@@ -753,6 +753,7 @@
         if ($('[data-aio-form]')) { wants.push(['aio', ['js/pages/aio.js']]); }
         if ($('[data-llmo-form]')) { wants.push(['llmo', ['lib/codemirror/codemirror.bundle.min.js', 'js/pages/llmo.js']]); }
         if ($('[data-sxo-form]')) { wants.push(['sxo', ['js/pages/sxo.js']]); }
+        if ($('[data-redirect-form]')) { wants.push(['redirect', ['js/pages/redirect.js']]); }
         if ($('[data-schema-form]')) { wants.push(['schema', ['js/pages/schema.js']]); }
         wants.forEach(function (w) {
             w[1].reduce(function (p, f) { return p.then(function () { return loadScript(ASSET_BASE + f); }); }, Promise.resolve())

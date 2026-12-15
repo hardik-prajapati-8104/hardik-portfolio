@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\RedirectController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SchemaController;
 use App\Http\Controllers\Admin\SearchController;
@@ -103,6 +104,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     Route::post('schema/preview', [SchemaController::class, 'preview'])->name('schema.preview');
     Route::post('schema/revalidate', [SchemaController::class, 'revalidate'])->name('schema.revalidate');
     Route::resource('schema', SchemaController::class)->parameters(['schema' => 'schemaEntry'])->except(['show'])->whereNumber('schemaEntry');
+
+    // Redirect Management
+    Route::get('redirects/export', [RedirectController::class, 'export'])->name('redirects.export');
+    Route::post('redirects/import', [RedirectController::class, 'import'])->name('redirects.import');
+    Route::post('redirects/check', [RedirectController::class, 'check'])->name('redirects.check');
+    Route::delete('redirects/log', [RedirectController::class, 'clearLog'])->name('redirects.log.clear');
+    Route::resource('redirects', RedirectController::class)->parameters(['redirects' => 'seoRedirect'])->except(['show'])->whereNumber('seoRedirect');
+
 
     // LLMO Management (single site-wide settings page)
     Route::get('llmo', [LlmoController::class, 'edit'])->name('llmo.edit');

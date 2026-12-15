@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureAdminIsActive;
+use App\Http\Middleware\HandleRedirects;
 use App\Http\Middleware\LogCrawlerHits;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -23,6 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // records visits by search / AI crawlers for Admin → LLMO Management → Crawler monitoring
         $middleware->appendToGroup('web', LogCrawlerHits::class);
+
+        // Admin → Redirect Management: applies redirects to public GET/HEAD requests and logs hits and 404s
+        $middleware->appendToGroup('web', HandleRedirects::class);
 
         // Guests hitting an admin page are sent to the admin sign-in form...
         $middleware->redirectGuestsTo(fn (Request $request) => route('login'));
