@@ -66,7 +66,7 @@ class SeoManager
             return (is_array($v) ? $v !== [] : filled($v)) ? $v : null;
         };
 
-        $baseUrl = $path === '/' ? url('/') : url($path);
+        $baseUrl = \App\Models\LlmoSetting::rebase($path === '/' ? url('/') : url($path));
 
         // ----- canonical: override > canonical URL > self-referencing (with pagination handling)
         $canonical = $page['canonical_override'] ?? null ?: ($page['canonical_url'] ?? null);

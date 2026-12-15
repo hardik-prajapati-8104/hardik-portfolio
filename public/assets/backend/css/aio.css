@@ -1,0 +1,31 @@
+/* AIO Management – extras on top of seo.css (scoped to .aio-form) */
+.aeo-empty.aio-empty { display: none; padding: 1rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .88rem; }
+.aeo-empty.aio-empty.show { display: block; }
+.aio-form .seo-row > textarea.form-control { min-height: 62px; resize: vertical; }
+.aio-form .seo-repeater { gap: .55rem; }
+
+.aio-card { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-family: Arial, sans-serif; }
+.aio-card-head { display: flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .95rem; color: #202124; margin-bottom: .55rem; }
+.aio-card-head i { color: #7c5cf0; }
+.aio-card-text { font-size: .88rem; line-height: 1.55; color: #3c4043; overflow-wrap: anywhere; }
+.aio-card-text.is-empty { opacity: .55; font-style: italic; }
+.aio-card-facts { margin: .65rem 0 0; padding-left: 1.15rem; font-size: .84rem; color: #3c4043; }
+.aio-card-facts:empty { display: none; }
+.aio-card-meta { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.aio-card-meta .badge:empty { display: none; }
+[data-bs-theme="dark"] .aio-card { background: #202124; }
+[data-bs-theme="dark"] .aio-card-head { color: #e8eaed; }
+[data-bs-theme="dark"] .aio-card-text, [data-bs-theme="dark"] .aio-card-facts { color: #bdc1c6; }
+.aio-card-title { font-weight: 600; font-size: .95rem; margin-bottom: .5rem; color: #202124; overflow-wrap: anywhere; }
+.aio-card-list { margin: .65rem 0 0; padding-left: 1.15rem; font-size: .84rem; color: #3c4043; }
+.aio-card-list:empty { display: none; }
+.aio-card-meta { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.aio-card-meta .badge:empty { display: none; }
+.aio-card-text { font-size: .88rem; line-height: 1.55; color: #3c4043; overflow-wrap: anywhere; }
+.aio-card-text.is-empty { opacity: .55; font-style: italic; }
+.aio-card { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-family: Arial, sans-serif; }
+[data-bs-theme="dark"] .aio-card { background: #202124; }
+[data-bs-theme="dark"] .aio-card-title { color: #e8eaed; }
+[data-bs-theme="dark"] .aio-card-text, [data-bs-theme="dark"] .aio-card-list { color: #bdc1c6; }
+.aio-form .geo-empty { display: none; padding: 1rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .88rem; }
+.aio-form .geo-empty.show { display: block; }

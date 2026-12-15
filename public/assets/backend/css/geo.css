@@ -1,0 +1,18 @@
+/* GEO Management – extras on top of seo.css (scoped to .geo-form) */
+.aeo-empty.geo-empty { display: none; padding: 1rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .88rem; }
+.aeo-empty.geo-empty.show { display: block; }
+.geo-form .seo-row > textarea.form-control { min-height: 62px; resize: vertical; }
+.geo-form .seo-repeater { gap: .55rem; }
+
+.geo-overview { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; font-family: Arial, sans-serif; }
+.geo-overview-head { display: flex; align-items: center; gap: .45rem; font-weight: 600; font-size: .95rem; color: #202124; margin-bottom: .55rem; }
+.geo-overview-head i { color: #7c5cf0; }
+.geo-overview-text { font-size: .88rem; line-height: 1.55; color: #3c4043; overflow-wrap: anywhere; }
+.geo-overview-text.is-empty { opacity: .55; font-style: italic; }
+.geo-overview-facts { margin: .65rem 0 0; padding-left: 1.15rem; font-size: .84rem; color: #3c4043; }
+.geo-overview-facts:empty { display: none; }
+.geo-overview-meta { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.geo-overview-meta .badge:empty { display: none; }
+[data-bs-theme="dark"] .geo-overview { background: #202124; }
+[data-bs-theme="dark"] .geo-overview-head { color: #e8eaed; }
+[data-bs-theme="dark"] .geo-overview-text, [data-bs-theme="dark"] .geo-overview-facts { color: #bdc1c6; }

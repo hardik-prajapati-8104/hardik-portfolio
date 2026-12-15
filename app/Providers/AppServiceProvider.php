@@ -2,17 +2,23 @@
 
 namespace App\Providers;
 
+use App\Models\AeoPage;
+use App\Models\AioPage;
 use App\Models\Blog;
 use App\Models\Configuration;
 use App\Models\Contact;
 use App\Models\Faq;
+use App\Models\GeoPage;
 use App\Models\Menu;
 use App\Models\SeoPage;
 use App\Models\User;
+use App\Policies\AeoPagePolicy;
+use App\Policies\AioPagePolicy;
 use App\Policies\BlogPolicy;
 use App\Policies\ConfigurationPolicy;
 use App\Policies\ContactPolicy;
 use App\Policies\FaqPolicy;
+use App\Policies\GeoPagePolicy;
 use App\Policies\MenuPolicy;
 use App\Policies\PermissionPolicy;
 use App\Policies\RolePolicy;
@@ -63,6 +69,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Faq::class, FaqPolicy::class);
         Gate::policy(SeoPage::class, SeoPagePolicy::class);
+        Gate::policy(AeoPage::class, AeoPagePolicy::class);
+        Gate::policy(GeoPage::class, GeoPagePolicy::class);
+        Gate::policy(AioPage::class, AioPagePolicy::class);
         Gate::policy(Blog::class, BlogPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);
         Gate::policy(Permission::class, PermissionPolicy::class);

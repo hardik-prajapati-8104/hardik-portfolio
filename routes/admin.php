@@ -7,18 +7,21 @@ use App\Http\Controllers\Admin\ContactDetailController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MenuController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\AeoController;
+use App\Http\Controllers\Admin\AioController;
+use App\Http\Controllers\Admin\GeoController;
+use App\Http\Controllers\Admin\LlmoController;
+use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\SearchController;
-use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -78,12 +81,25 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     Route::post('blogs/upload-image', [BlogController::class, 'uploadImage'])->name('blogs.upload-image');
     Route::resource('blogs', BlogController::class)->except(['show'])->whereNumber('blog');
 
-    // FAQs
-    Route::resource('faqs', FaqController::class)->except(['show'])->whereNumber('faq');
-
     // SEO Management
     Route::resource('seo', SeoController::class)->parameters(['seo' => 'seoPage'])->except(['show'])->whereNumber('seoPage');
 
+    // AEO Management
+    Route::resource('aeo', AeoController::class)->parameters(['aeo' => 'aeoPage'])->except(['show'])->whereNumber('aeoPage');
+
+    // GEO Management
+    Route::resource('geo', GeoController::class)->parameters(['geo' => 'geoPage'])->except(['show'])->whereNumber('geoPage');
+
+    // AIO Management
+    Route::resource('aio', AioController::class)->parameters(['aio' => 'aioPage'])->except(['show'])->whereNumber('aioPage');
+
+    // LLMO Management (single site-wide settings page)
+    Route::get('llmo', [LlmoController::class, 'edit'])->name('llmo.edit');
+    Route::put('llmo', [LlmoController::class, 'update'])->name('llmo.update');
+    Route::delete('llmo/crawler-log', [LlmoController::class, 'clearLog'])->name('llmo.crawler-log.clear');
+
+    // FAQs
+    Route::resource('faqs', FaqController::class)->except(['show'])->whereNumber('faq');
 
     // Profile
     Route::get('profile', [ProfileController::class, 'show'])->name('profile.show');
@@ -113,27 +129,4 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     // Activity logs
     Route::get('activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
     Route::delete('activity-logs', [ActivityLogController::class, 'purge'])->name('activity-logs.purge');
-});
-
-
-Route::get('/clear', function () {
-    try {
-        Artisan::call('cache:clear');
-        Artisan::call('config:clear');
-        Artisan::call('view:clear');
-        return 'Cache cleared successfully!';
-        } catch (\Exception $e) {
-            return '❌ Clear Failed: ' . $e->getMessage();
-    }
-});
-
-Route::get('/run-migrations', function () {
-    try {
-        // Triggers the php artisan migrate command
-        Artisan::call('migrate', ['--force' => true]);
-
-        return 'Migrations executed successfully: ' . Artisan::output();
-    } catch (\Exception $e) {
-        return 'Error executing migrations: ' . $e->getMessage();
-    }
 });

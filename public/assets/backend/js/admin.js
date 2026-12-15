@@ -748,6 +748,10 @@
         if ($('[data-sortable]')) { wants.push(['menus', ['lib/Sortable.min.js', 'js/pages/menus.js']]); }
         if ($('[data-blog-form]')) { wants.push(['blog', ['lib/jquery.min.js', 'lib/dropify/js/dropify.min.js', 'lib/ckeditor/ckeditor.js', 'js/pages/blog.js']]); }
         if ($('[data-seo-form]')) { wants.push(['seo', ['lib/codemirror/codemirror.bundle.min.js', 'js/pages/seo.js']]); }
+        if ($('[data-aeo-form]')) { wants.push(['aeo', ['lib/ckeditor/ckeditor.js', 'js/pages/aeo.js']]); }
+        if ($('[data-geo-form]')) { wants.push(['geo', ['js/pages/geo.js']]); }
+        if ($('[data-aio-form]')) { wants.push(['aio', ['js/pages/aio.js']]); }
+        if ($('[data-llmo-form]')) { wants.push(['llmo', ['lib/codemirror/codemirror.bundle.min.js', 'js/pages/llmo.js']]); }
         wants.forEach(function (w) {
             w[1].reduce(function (p, f) { return p.then(function () { return loadScript(ASSET_BASE + f); }); }, Promise.resolve())
                 .then(function () { if (pages[w[0]]) { pages[w[0]].mount(); } })

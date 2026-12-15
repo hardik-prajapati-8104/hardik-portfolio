@@ -17,3 +17,15 @@
 @endforeach
 @if(!empty($seo['breadcrumb']))<script type="application/ld+json">{!! $seo['breadcrumb'] !!}</script>@endif
 @if(!empty($seo['scripts'])){!! $seo['scripts'] !!}@endif
+@foreach(app(\App\Services\AeoManager::class)->forRequest(request()) as $aeoJson)
+<script type="application/ld+json">{!! $aeoJson !!}</script>
+@endforeach
+@foreach(app(\App\Services\GeoManager::class)->forRequest(request()) as $geoJson)
+<script type="application/ld+json">{!! $geoJson !!}</script>
+@endforeach
+@foreach(app(\App\Services\AioManager::class)->forRequest(request()) as $aioJson)
+<script type="application/ld+json">{!! $aioJson !!}</script>
+@endforeach
+@foreach(app(\App\Services\LlmoManager::class)->forRequest(request()) as $llmoJson)
+<script type="application/ld+json">{!! $llmoJson !!}</script>
+@endforeach

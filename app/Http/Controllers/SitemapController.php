@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\LlmoSetting;
 use App\Models\SeoPage;
 use Illuminate\Http\Response;
 
@@ -10,6 +11,10 @@ class SitemapController extends Controller
 {
     public function index(): Response
     {
+        if (empty(LlmoSetting::settings()['sitemap_enabled'])) {
+            abort(404);
+        }
+
         $e = fn (string $v) => htmlspecialchars($v, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 
         $xml = '<?xml version="1.0" encoding="UTF-8"?>'."\n"
@@ -23,7 +28,7 @@ class SitemapController extends Controller
         }
 
         foreach ($pages as $p) {
-            $loc = $p->page_path === '/' ? url('/') : url($p->page_path);
+            $loc = LlmoSetting::rebase($p->page_path === '/' ? url('/') : url($p->page_path));
             $canonical = $p->canonical_override ?: $p->canonical_url;
 
             // noindex pages and pages whose canonical points somewhere else do not belong in a sitemap

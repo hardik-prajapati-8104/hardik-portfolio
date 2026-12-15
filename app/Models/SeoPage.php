@@ -147,7 +147,7 @@ class SeoPage extends Model
             if (! in_array('GET', $route->methods(), true) || str_contains($uri, '{') || $route->getName() === null) {
                 continue;
             }
-            if (preg_match('#^(admin|_|up$|storage|sitemap)#', $uri) || str_contains($uri, '.xml')) {
+            if (preg_match('#^(admin|_|up$|storage|sitemap)#', $uri) || preg_match('/\.(xml|txt)$/', $uri)) {
                 continue;
             }
             $path = $uri === '/' ? '/' : '/'.ltrim($uri, '/');
