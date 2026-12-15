@@ -1,0 +1,11 @@
+/* SXO Management – extras on top of seo.css (scoped to .sxo-form) */
+.sxo-form .aeo-empty.geo-empty { display: none; padding: 1rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .88rem; }
+.sxo-form .aeo-empty.geo-empty.show { display: block; }
+.sxo-form .seo-repeater { gap: .55rem; }
+.sxo-toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.5rem; }
+@media (max-width: 575px) { .sxo-toggles { grid-template-columns: 1fr; } }
+.sxo-calc { padding: .75rem 1rem; border: 1px dashed var(--border); border-radius: 12px; }
+.sxo-calc summary { cursor: pointer; font-weight: 500; font-size: .9rem; }
+.sxo-empty { padding: 1.2rem; text-align: center; border: 1px dashed var(--border); border-radius: 12px; color: var(--bs-secondary-color, #6c757d); font-size: .9rem; }
+.sxo-vitals th { font-size: .8rem; font-weight: 600; }
+.sxo-vitals tbody th { font-weight: 500; font-size: .9rem; }

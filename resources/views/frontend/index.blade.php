@@ -355,6 +355,8 @@
     </div>
   </section>
 
+  @include('frontend.elements.process-showcase')
+
   <!-- ========== OUR JOURNEY (scroll-driven qualification timeline) ==========
          Sample entries: replace the years, titles, descriptions and facts with your own details. -->
   <section class="jr section" id="journey" aria-labelledby="jr-title">

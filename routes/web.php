@@ -12,6 +12,7 @@ use App\Http\Controllers\RobotsController;
 use App\Http\Controllers\SeoAliasController;
 use App\Http\Controllers\ServicesController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\VitalsController;
 use Illuminate\Support\Facades\Route;
 
 // Route::get('/', function () {
@@ -35,4 +36,9 @@ Route::get('/blog', [BlogController::class, 'index'])->name('blog');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get('/robots.txt', RobotsController::class)->name('robots');
 Route::get('/llms.txt', LlmsController::class)->name('llms');
+Route::fallback(SeoAliasController::class);
+
+// SXO: real-user Core Web Vitals beacon (no cookies/IP; rate limited; only pages with monitoring switched on)
+Route::post('/sxo/vitals', VitalsController::class)->name('sxo.vitals')->middleware('throttle:60,1')
+    ->withoutMiddleware(['Illuminate\Foundation\Http\Middleware\ValidateCsrfToken', 'Illuminate\Foundation\Http\Middleware\VerifyCsrfToken', 'App\Http\Middleware\VerifyCsrfToken']);
 Route::fallback(SeoAliasController::class);

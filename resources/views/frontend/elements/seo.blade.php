@@ -29,3 +29,11 @@
 @foreach(app(\App\Services\LlmoManager::class)->forRequest(request()) as $llmoJson)
 <script type="application/ld+json">{!! $llmoJson !!}</script>
 @endforeach
+@php($sxo = app(\App\Services\SxoManager::class)->forRequest(request()))
+@foreach($sxo['jsonld'] as $sxoJson)
+<script type="application/ld+json">{!! $sxoJson !!}</script>
+@endforeach
+@if($sxo['monitor'])
+<script>window.__sxo={!! json_encode(['endpoint' => $sxo['endpoint'], 'path' => $sxo['path']], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!};</script>
+<script src="{{ url('public/assets/js/sxo-vitals.js') }}" defer></script>
+@endif
