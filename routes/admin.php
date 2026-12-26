@@ -6,21 +6,23 @@ use App\Http\Controllers\Admin\ContactController;
 use App\Http\Controllers\Admin\ContactDetailController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\NewsController;
 use App\Http\Controllers\Admin\AeoController;
 use App\Http\Controllers\Admin\AioController;
 use App\Http\Controllers\Admin\GeoController;
 use App\Http\Controllers\Admin\LlmoController;
+use App\Http\Controllers\Admin\RedirectController;
+use App\Http\Controllers\Admin\SchemaController;
+use App\Http\Controllers\Admin\SxoController;
 use App\Http\Controllers\Admin\SeoController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\ProfileController;
-use App\Http\Controllers\Admin\RedirectController;
 use App\Http\Controllers\Admin\RoleController;
-use App\Http\Controllers\Admin\SchemaController;
 use App\Http\Controllers\Admin\SearchController;
-use App\Http\Controllers\Admin\SxoController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
@@ -84,6 +86,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     Route::post('blogs/upload-image', [BlogController::class, 'uploadImage'])->name('blogs.upload-image');
     Route::resource('blogs', BlogController::class)->except(['show'])->whereNumber('blog');
 
+    // Banners
+    Route::resource('banners', BannerController::class)->except(['show'])->whereNumber('banner');
+
+    // News
+    Route::post('news/upload-image', [NewsController::class, 'uploadImage'])->name('news.upload-image');
+    Route::resource('news', NewsController::class)->parameters(['news' => 'news'])->except(['show'])->whereNumber('news');
+
     // SEO Management
     Route::resource('seo', SeoController::class)->parameters(['seo' => 'seoPage'])->except(['show'])->whereNumber('seoPage');
 
@@ -99,7 +108,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     // SXO Management
     Route::resource('sxo', SxoController::class)->parameters(['sxo' => 'sxoPage'])->except(['show'])->whereNumber('sxoPage');
 
-    
     // Schema Markup / Structured Data
     Route::post('schema/preview', [SchemaController::class, 'preview'])->name('schema.preview');
     Route::post('schema/revalidate', [SchemaController::class, 'revalidate'])->name('schema.revalidate');
@@ -111,7 +119,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'active'])->group(fu
     Route::post('redirects/check', [RedirectController::class, 'check'])->name('redirects.check');
     Route::delete('redirects/log', [RedirectController::class, 'clearLog'])->name('redirects.log.clear');
     Route::resource('redirects', RedirectController::class)->parameters(['redirects' => 'seoRedirect'])->except(['show'])->whereNumber('seoRedirect');
-
 
     // LLMO Management (single site-wide settings page)
     Route::get('llmo', [LlmoController::class, 'edit'])->name('llmo.edit');

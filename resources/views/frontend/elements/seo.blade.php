@@ -1,5 +1,5 @@
 {{-- SEO tags for the current page, managed in Admin → SEO Management. Expects $seo from SeoManager::forRequest(). --}}
-@php($seo = $seo ?? [])
+@php($seo = array_merge($seo ?? [], \Illuminate\Support\Facades\View::shared('seoOverride', [])))
 <title>{{ $seo['title'] ?? 'Hardik Prajapati | Websites made simple' }}</title>
 @if(!empty($seo['description']))<meta name="description" content="{{ $seo['description'] }}">@endif
 @if(!empty($seo['keywords']))<meta name="keywords" content="{{ $seo['keywords'] }}">@endif

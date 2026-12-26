@@ -1,0 +1,15 @@
+/* Banner + News admin pages (on top of blog.css, which provides the Dropify, CKEditor and section-card styling) */
+
+/* Dropify box at the left of the form, like the reference screens */
+.blog-form.bn-form .dropify-wrapper,
+.blog-form.news-form .dropify-wrapper { height: 200px; }
+.blog-form .cover-hint { text-align: left; }
+
+/* Banner history thumbnails */
+.bn-thumb { width: 96px; height: 44px; border-radius: 8px; object-fit: cover; background: var(--bs-tertiary-bg, #f1f1f1); display: block; }
+.bn-thumb.empty { display: grid; place-items: center; color: var(--bs-secondary-color, #9aa0a6); font-size: 1.1rem; }
+
+@media (max-width: 767.98px) {
+    .blog-form.bn-form .dropify-wrapper,
+    .blog-form.news-form .dropify-wrapper { height: 170px; }
+}
